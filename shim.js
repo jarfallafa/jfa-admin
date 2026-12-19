@@ -18,7 +18,15 @@
   const POLL_MS = 30000, FULL_MS = 5 * 60000;
 
   let sbP = null;
-  const sb = () => (sbP ||= import(ESM).then(m => m.createClient(CFG.url, CFG.key, { auth: { persistSession: true, autoRefreshToken: true } })));
+  // "Kom ihåg mig": inloggningen sparas på enheten (localStorage) eller bara tills fliken stängs (sessionStorage).
+  const REM = 'jfaRemember';
+  const remember = () => { try { return localStorage.getItem(REM) !== '0'; } catch (e) { return true; } };
+  const store2 = {
+    getItem: k => { try { return (remember() ? localStorage : sessionStorage).getItem(k) ?? sessionStorage.getItem(k) ?? localStorage.getItem(k); } catch (e) { return null; } },
+    setItem: (k, v) => { try { (remember() ? localStorage : sessionStorage).setItem(k, v); (remember() ? sessionStorage : localStorage).removeItem(k); } catch (e) {} },
+    removeItem: k => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} },
+  };
+  const sb = () => (sbP ||= import(ESM).then(m => m.createClient(CFG.url, CFG.key, { auth: { persistSession: true, autoRefreshToken: true, storage: store2 } })));
 
   /* ---------- Inloggning ---------- */
   const css = `
@@ -35,6 +43,8 @@
   #jfaLogin input:focus{outline:2px solid #0B3D0B;outline-offset:1px}
   #jfaLogin button{font:inherit;font-weight:700;padding:13px;border:0;border-radius:999px;background:#0B3D0B;color:#fff;cursor:pointer;margin-top:6px}
   #jfaLogin button[disabled]{opacity:.6;cursor:wait}
+  #jfaLogin label.rem{display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px;cursor:pointer}
+  #jfaLogin label.rem input{width:18px;height:18px;padding:0;accent-color:#0B3D0B}
   #jfaLogin .err{color:#a1260d;font-size:13px;min-height:1em;margin:0}
   #jfaLogin .sub{font-size:13px;color:#5d5a50;margin:0}
   @media(max-width:760px){#jfaLogin{grid-template-columns:1fr;grid-template-rows:auto 1fr}#jfaLogin .l{padding:28px}#jfaLogin h1{font-size:40px}}
@@ -49,6 +59,7 @@
     <div class="r"><form autocomplete="on"><h2>Välkommen tillbaka</h2><p class="sub">Logga in med din e-postadress.</p>
     <label>E-post<input type="email" name="email" autocomplete="username" required></label>
     <label>Lösenord<input type="password" name="password" autocomplete="current-password" required></label>
+    <label class="rem"><input type="checkbox" name="remember" checked> Kom ihåg mig på den här enheten</label>
     <p class="err" role="alert"></p><button type="submit">Logga in</button></form></div>`;
     const mount = () => document.body.appendChild(w);
     document.body ? mount() : document.addEventListener('DOMContentLoaded', mount, { once: true });
@@ -56,6 +67,7 @@
     if (msg) er.textContent = msg;
     f.addEventListener('submit', async e => {
       e.preventDefault(); er.textContent = ''; bt.disabled = true;
+      try { localStorage.setItem(REM, f.remember.checked ? '1' : '0'); } catch (x) {}
       const { data, error } = await client.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value });
       bt.disabled = false;
       if (error) { er.textContent = 'Fel e-post eller lösenord.'; return; }
