@@ -1228,7 +1228,8 @@ function vOrganisation(){
  const O=(S.org&&Array.isArray(S.org.nodes))?S.org.nodes:[];
  const kids=p=>O.filter(n=>(n.parent||'')===(p||''));
  const box=n=>`<div class="on${n.tag?'':' plain'}">${n.tag?`<span class="ot">${esc(n.tag)}</span>`:''}<b>${esc(n.role||'')}</b><span class="onm">${esc(n.name||'–')}</span>${n.note?`<small>${esc(n.note)}</small>`:''}${n.teams?`<button type="button" class="olk" data-orgjump="org-${esc(n.id)}">${orgTeams(n.teams).length} lag ↓</button>`:''}</div>`;
- const tree=p=>{const K=kids(p);return K.length?`<ul>${K.map(n=>`<li${n.council?' class="oc"':''}>${box(n)}${tree(n.id)}</li>`).join('')}</ul>`:''};
+ const staffBox=L=>`<div class="on stf"><span class="ot">Stöd</span><b>Stödfunktioner</b>${L.map(n=>`<div class="sfr"><span>${esc(n.role||'')}</span><em${/vakant/i.test(n.name||'')?' class="vak"':''}>${esc(n.name||'Vakant')}</em></div>`).join('')}</div>`;
+ const tree=p=>{let K=kids(p);if(!K.length)return'';const st=K.length>4?K.filter(n=>!n.teams&&!n.council&&!kids(n.id).length):[];if(st.length<2)st.length=0;K=K.filter(n=>!st.includes(n));return`<ul>${K.map(n=>`<li${n.council?' class="oc"':''}>${box(n)}${tree(n.id)}</li>`).join('')}${st.length?`<li>${staffBox(st)}</li>`:''}</ul>`};
  const teamSec=O.filter(n=>n.teams).map(n=>{const T=orgTeams(n.teams);const miss=T.filter(x=>!x.H.length);return`<section class="card" id="org-${esc(n.id)}" style="margin-top:16px"><h3>${esc(n.role)} <small style="font:500 14px var(--sans,Barlow);color:var(--mute)">${esc(n.name||'')} · ${T.length} lag${miss.length?` · <span class="miss">${miss.length} utan huvudtränare</span>`:''}</small></h3>
   <div class="otm">${T.map(x=>`<article class="ott${x.H.length?'':' warn'}"><h4>${esc(x.t)}</h4><p><span>Huvudtränare</span>${x.H.length?x.H.map(l=>esc(l.name)).join(', '):'<span class="miss">Saknas</span>'}</p>${x.C.length>x.H.length?`<p><span>Övriga tränare</span>${x.C.filter(l=>!x.H.includes(l)).map(l=>esc(l.name)).join(', ')}</p>`:''}${x.L.length>x.C.length?`<p><span>Lagledare m.fl.</span>${x.L.filter(l=>!x.C.includes(l)).map(l=>esc(l.name)).join(', ')}</p>`:''}${x.need?`<p class="miss">Saknar: ${esc(x.need)}</p>`:''}</article>`).join('')||'<p class="empty">Inga lag hittades.</p>'}</div></section>`}).join('');
  const per={};for(const r of S.roles)for(const o of String(r.owner||'').split(/,| och /).map(s=>s.trim()).filter(Boolean))(per[o]=per[o]||[]).push(r.process);
@@ -1661,6 +1662,7 @@ html.skin-natt .role.rw{color:#8fd1a6;background:rgba(143,209,166,.12)}
 .on .ot{justify-self:center;font:700 10px/1.6 var(--sans,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink,#7a6220)}
 .otree>ul>li>.on .ot{color:#e5d29a}
 .on b{font:400 17px/1.1 var(--disp,Anton,sans-serif);letter-spacing:.02em;text-transform:uppercase}
+.on.stf{min-width:230px;max-width:260px;text-align:left}.on.stf .ot,.on.stf b{justify-self:center;text-align:center}.sfr{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:13px}.sfr:first-of-type{margin-top:6px}.sfr em{font-style:normal;font-weight:600;text-align:right}.sfr em.vak{font-weight:500;color:var(--mute)}
 .on .onm{font-weight:600;font-size:14px}
 .on small{color:var(--mute);font-size:12px;line-height:1.35}
 .olk{justify-self:center;margin-top:4px;border:0;background:none;color:var(--gl);font:600 12px var(--sans,sans-serif);text-decoration:underline;cursor:pointer;min-height:28px}
