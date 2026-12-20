@@ -70,7 +70,17 @@ async function syncContracts(D, key) {
       if (isA) { if (!p.a || d >= p.a) { p.a = d; p.al = link; } nA++; } else { if (!p.s || d >= p.s) { p.s = d; p.sl = link; } nS++; }
     }
   }
-  if (nA || nS || !row) {
+  // Mätflaggor från samtycket (bara om fälten är ifyllda – inga värden sparas)
+  let nM = 0; const num = v => { const x = parseFloat(String(v ?? '').replace(',', '.')); return Number.isFinite(x) && x > 0; };
+  const lastSa = new Map();
+  for (const s of await subs(FORM_SA, key)) { const a = s.answers || {}; const by = n => Object.values(a).find(x => x.name === n) || {};
+    const nm = by('q3_fullname1').answer || {}; const n = nice(`${nm.first || ''} ${nm.last || ''}`); if (!n.trim()) continue;
+    const d = String(s.created_at || ''); if (lastSa.has(norm(n)) && lastSa.get(norm(n)).d > d) continue;
+    const h = num(by('spelarensLangd').answer), w = num(by('spelarensVikt').answer), ja = /^ja/i.test(String(by('4Samtycker').answer || ''));
+    lastSa.set(norm(n), { d, m: h && w ? 'ok' : (h || w ? 'delvis' : 'saknas'), f: ja ? (num(by('q12_number10').answer) && num(by('q14_number12').answer) ? 'ok' : 'saknas') : 'nej' }); }
+  for (const p of players) { const k = norm(p.n); const hit = lastSa.get(k) || [...lastSa.entries()].find(([x]) => x.length > 3 && (x.startsWith(k) || k.startsWith(x)))?.[1];
+    if (hit && (p.m !== hit.m || p.f !== hit.f)) { p.m = hit.m; p.f = hit.f; nM++; } }
+  if (nA || nS || nM || !row) {
     players.sort((a, b) => String(a.t).localeCompare(String(b.t)) || String(a.n).localeCompare(String(b.n), 'sv'));
     await D.put('contracts', '2027', { ...raw, players, seenAvtal: [...seenA], seenSamtycke: [...seenS], updated: nowStr() }, row?.id);
   }
