@@ -900,6 +900,7 @@ async function syncNotion(step){step('Hämtar uppdrag från Notion …');
  return{nNew,nUpd}}
 async function runSync(){const b=$('syncBtn');if(b.disabled)return;b.disabled=true;const step=t=>{b.textContent='↻ '+t};const parts=[],fails=[];
  try{mcp=mcp||await claude.use('mcp')}catch(e){mcp=null}
+ if(!mcp&&window.__jfaShim&&window.__jfaShim.token){step('Hämtar från Jotform och Notion …');try{const api=/\.vercel\.app$/.test(location.hostname)?'/api/sync':'https://jfa-admin.vercel.app/api/sync';const r=await fetch(api,{method:'POST',headers:{Authorization:'Bearer '+await window.__jfaShim.token()}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);await window.__jfaShim.reload();const sm=String(j.summary||'Klart');toast(sm.charAt(0).toUpperCase()+sm.slice(1))}catch(e){toast('Kunde inte uppdatera: '+e.message)}b.disabled=false;b.textContent='↻ Uppdatera';return}
  if(!mcp){toast('Uppdatera kräver att Jotform och Notion är kopplade i ditt Claude-konto.');b.disabled=false;b.textContent='↻ Uppdatera';return}
  try{const c=await syncContracts(step);parts.push(c.nA||c.nS?`${c.nA} ${c.nA===1?'nytt avtal':'nya avtal'} och ${c.nS} ${c.nS===1?'nytt samtycke':'nya samtycken'}`:'inga nya avtal eller samtycken')}catch(e){fails.push('Jotform');console.warn(e)}
  try{const k=await syncSerie(step);parts.push(k?`${k} ${k===1?'nytt svar':'nya svar'} på serieanmälan`:'inga nya svar på serieanmälan')}catch(e){fails.push('Jotform (serieanmälan)');console.warn(e)}

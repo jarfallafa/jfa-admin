@@ -226,5 +226,5 @@
       throw new Error(cap + ' finns bara i Claude');
     },
   };
-  window.__jfaShim = { reload: () => full(), store };
+  window.__jfaShim = { reload: () => full(), store, token: async () => { const c = await sb(); const { data } = await c.auth.getSession(); return data.session?.access_token || ''; } };
 })();
