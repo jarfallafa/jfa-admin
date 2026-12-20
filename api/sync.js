@@ -131,6 +131,37 @@ async function syncNotion(D, token) {
   return { nNew, nUpd };
 }
 
+
+/* ---------- Årshjul → uppgifter ---------- */
+// När en punkt i årshjulet närmar sig (inom 6 veckor) skapas en uppgift hos styrelsen eller sporten, en gång per år.
+async function syncArshjul(D) {
+  const rows = await D.get('coll=eq.arshjul&select=id,data');
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' });
+  const ahead = new Date(Date.now() + 42 * 86400000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' });
+  const ok = d => /^\d{4}-\d{2}-\d{2}$/.test(d || ''); let n = 0;
+  for (const r of rows) {
+    const e = r.data || {}; if (!ok(e.start) || !e.title) continue;
+    const rec = e.recurring === true || e.recurring === 'Ja';
+    const end0 = ok(e.end) && e.end >= e.start ? e.end : e.start;
+    const span = Math.round((Date.parse(end0) - Date.parse(e.start)) / 86400000);
+    const years = rec ? [+today.slice(0, 4), +today.slice(0, 4) + 1] : [+e.start.slice(0, 4)];
+    const made = Array.isArray(e.made) ? e.made.map(String) : []; let changed = false;
+    for (const y of years) {
+      const s0 = rec ? y + e.start.slice(4) : e.start; const d = new Date(s0 + 'T12:00:00'); d.setDate(d.getDate() + Math.max(0, span)); const en = d.toLocaleDateString('sv-SE');
+      if (s0 > ahead || en < today || made.includes(String(y))) continue;
+      const oid = `aw-${e.oldId || r.id}-${y}`; const area = String(e.ring || '').toLowerCase() === 'sport' ? 'Sport' : 'Styrelse';
+      const coll = area === 'Styrelse' ? 'boardtasks' : 'tasks';
+      if (!(await D.byOld(coll, oid))) {
+        await D.put(coll, oid, { title: String(e.title).slice(0, 200), area, status: 'Att göra', prio: 'Medel', due: en, who: String(e.who || ''), link: '', note: ('Från årshjulet' + (e.note ? ': ' + e.note : '')).slice(0, 500), src: 'Årshjul', done: '', updated: Date.now() });
+        n++;
+      }
+      made.push(String(y)); changed = true;
+    }
+    if (changed) await D.put('arshjul', e.oldId || r.id, { ...e, made }, r.id);
+  }
+  return n;
+}
+
 export default async function handler(req, res) {
   const origin = req.headers.origin || '';
   if (ALLOWED.test(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type'); res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS'); }
@@ -147,6 +178,7 @@ export default async function handler(req, res) {
     if (NOTION_TOKEN) {
       try { const n = await syncNotion(D, NOTION_TOKEN); parts.push(n.nNew || n.nUpd ? `${n.nNew} nya och ${n.nUpd} ändrade uppgifter från Notion` : 'uppgifterna är redan aktuella'); } catch (e) { fails.push('Notion: ' + e.message); }
     } else fails.push('Notion-nyckel saknas i Vercel');
+    try { const a = await syncArshjul(D); if (a) parts.push(`${a} ${a === 1 ? 'ny uppgift' : 'nya uppgifter'} från årshjulet`); } catch (e) { fails.push('Årshjul: ' + e.message); }
     const summary = parts.join(', ') + (fails.length ? ` (kunde inte nå ${fails.map(f => f.split(':')[0]).join(' och ')})` : '');
     try { const r = await D.byOld('meta', 'refresh'); await D.put('meta', 'refresh', { at: nowStr(), summary }, r?.id); } catch (e) {}
     res.status(200).json({ summary, fails });
