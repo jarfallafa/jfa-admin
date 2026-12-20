@@ -1542,7 +1542,7 @@ go();
  if(canRead('org'))db.doc('org/main').onSnapshot(d=>{S.org=d.exists?d.data():null;if(route==='organisation')render()},()=>{});
  if(canRead('kompass'))db.doc('kompass/main').onSnapshot(d=>{K=d.exists?d.data():null;if(route==='kompassen')render()},()=>{});
  if(canRead('meta'))db.doc('meta/refresh').onSnapshot(d=>{const x=d.exists?d.data():null;S.refresh=x;syncInfo()},()=>{});
- if(canRead('contracts'))db.doc('contracts/2027').onSnapshot(d=>{const x=d.exists?d.data():null;S.contractsRaw=x;S.contractsBase=x?{updated:String(x.updated||''),players:(Array.isArray(x.players)?x.players:[]).map(p=>({n:String(p.n||''),t:String(p.t||''),a:String(p.a||''),s:String(p.s||''),al:String(p.al||''),sl:String(p.sl||'')}))}:null;applyTeams();render()},err);
+ if(canRead('contracts'))db.doc('contracts/2027').onSnapshot(d=>{const x=d.exists?d.data():null;S.contractsRaw=x;S.contractsBase=x?{updated:String(x.updated||''),players:(Array.isArray(x.players)?x.players:[]).map(p=>({n:String(p.n||''),t:String(p.t||''),a:String(p.a||''),s:String(p.s||''),al:String(p.al||''),sl:String(p.sl||''),m:String(p.m||''),f:String(p.f||'')}))}:null;applyTeams();render()},err);
  if(canRead('playerteam'))db.collection('playerteam').onSnapshot(s=>{S.pteam={};for(const d of map(s))if(d.t)S.pteam[d.id]=String(d.t);applyTeams();render()},err);
 })();
 }
