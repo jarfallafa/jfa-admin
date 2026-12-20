@@ -364,6 +364,53 @@ function vOversikt(){
   </div>
  </div>`}
 
+const DS_CSS=`<style>.ds{margin-bottom:16px}.ds-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}.ds-top h3{margin:0}
+.ds-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.ds-k div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.ds-k b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--g)}.ds-k span{font-size:13px;color:var(--mute)}.ds-k i{font-style:normal;font-size:12px;font-weight:700;margin-left:6px}
+.ds-k .up{color:var(--g)}.ds-k .dn{color:var(--red)}.ds-ch{width:100%;height:auto;display:block}.ds-ch text{font:600 11px Barlow,sans-serif;fill:var(--mute)}.ds-ch .v{fill:var(--ink);font-weight:700}
+.ds-ch rect.b{transition:opacity .15s}.ds-ch g:hover rect.b{opacity:.8}.ds-lg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:6px 0 12px}.ds-lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.ds-l{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ds-l h4{margin:0 0 6px;font:700 15px Barlow,sans-serif}.ds-l ul{list-style:none;margin:0;padding:0}.ds-l li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.ds-l li span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-l li small{color:var(--mute)}.ds-l .more{margin-top:6px}
+@media(max-width:760px){.ds-k{grid-template-columns:repeat(2,minmax(0,1fr))}.ds-l{grid-template-columns:1fr}}</style>`;
+function wkStart(d){const x=new Date(d+'T12:00:00');const dw=(x.getDay()+6)%7;x.setDate(x.getDate()-dw);return x.toLocaleDateString('sv-SE')}
+function isoWk(d){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+3-((x.getDay()+6)%7));const y=new Date(x.getFullYear(),0,4);return 1+Math.round(((x-y)/864e5-3+((y.getDay()+6)%7))/7)}
+function doneStats(){
+ const T=S.tasks.filter(t=>t.status==='Klart'&&t.done&&(f.area==='Alla'||t.area===f.area));
+ const td=today(),w0=wkStart(td),add=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toLocaleDateString('sv-SE')};
+ const wPrev=add(w0,-7),m0=td.slice(0,7)+'-01',pm=new Date(m0+'T12:00:00');pm.setMonth(pm.getMonth()-1);const m1=pm.toLocaleDateString('sv-SE');
+ const inR=(a,b)=>T.filter(t=>t.done>=a&&t.done<b);
+ const wk=inR(w0,add(w0,7)),wkP=inR(wPrev,w0),mo=T.filter(t=>t.done>=m0&&t.done<=td),moP=inR(m1,m0);
+ const weeks=[...Array(12)].map((_,i)=>{const s0=add(w0,-7*(11-i)),L=inR(s0,add(s0,7));return{s0,w:isoWk(s0),sty:L.filter(t=>t.area==='Styrelse').length,spo:L.filter(t=>t.area!=='Styrelse').length}});
+ const avg=(weeks.reduce((a,x)=>a+x.sty+x.spo,0)/12);
+ const onTime=mo.filter(t=>t.due).length?Math.round(100*mo.filter(t=>t.due&&t.done<=t.due).length/mo.filter(t=>t.due).length):null;
+ const diff=(a,b)=>{const d=a-b;return d?`<i class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d)}</i>`:''};
+ const MONL=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
+ const W=640,H=190,pl=6,pb=26,pt=18,bw=(W-pl*2)/12,max=Math.max(4,...weeks.map(x=>x.sty+x.spo));
+ const y=v=>pt+(H-pt-pb)*(1-v/max);
+ const bars=weeks.map((x,i)=>{const X=pl+i*bw+bw*0.18,bW=bw*0.64,tot=x.sty+x.spo,cur=x.s0===w0,h1=(H-pt-pb)*x.spo/max,h2=(H-pt-pb)*x.sty/max,base=H-pb;
+  return`<g><title>Vecka ${x.w}: ${tot} klara (${x.sty} styrelse, ${x.spo} sport)</title>
+  ${x.spo?`<rect class="b" x="${X}" y="${base-h1}" width="${bW}" height="${h1}" rx="4" fill="var(--gold)"/>`:''}
+  ${x.sty?`<rect class="b" x="${X}" y="${base-h1-h2}" width="${bW}" height="${h2}" rx="4" fill="var(--g)"/>`:''}
+  ${!tot?`<rect x="${X}" y="${base-2}" width="${bW}" height="2" rx="1" fill="var(--line)"/>`:''}
+  ${cur?`<rect x="${X-3}" y="${pt-4}" width="${bW+6}" height="${base-pt+6}" rx="6" fill="none" stroke="var(--g)" stroke-dasharray="3 3"/>`:''}
+  ${tot?`<text class="v" x="${X+bW/2}" y="${base-h1-h2-5}" text-anchor="middle">${tot}</text>`:''}
+  <text x="${X+bW/2}" y="${H-8}" text-anchor="middle"${cur?' style="fill:var(--g);font-weight:800"':''}>v.${x.w}</text></g>`}).join('');
+ const avgY=y(avg);
+ const row=t=>`<li>${tag(t.area)}<span class="t" title="${esc(t.title)}">${esc(t.title)}</span><small>${esc(fmt(t.done))}</small></li>`;
+ const srt=L=>[...L].sort((a,b)=>b.done.localeCompare(a.done));
+ return DS_CSS+`<section class="card ds" aria-label="Avslutade uppgifter"><div class="ds-top"><h3>Avslutat</h3><span style="color:var(--mute);font-size:13px">${f.area==='Alla'?'Styrelse och sport':esc(f.area)} · senaste 12 veckorna</span></div>
+ <div class="ds-k"><div><b>${wk.length}</b><span>denna vecka (v.${isoWk(td)})</span>${diff(wk.length,wkP.length)}</div>
+ <div><b>${mo.length}</b><span>i ${MONL[+td.slice(5,7)-1]}</span>${diff(mo.length,moP.length)}</div>
+ <div><b>${avg.toFixed(1).replace('.',',')}</b><span>i snitt per vecka</span></div>
+ <div><b>${onTime==null?'–':onTime+'%'}</b><span>klara i tid denna månad</span></div></div>
+ <svg class="ds-ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Avslutade uppgifter per vecka, senaste 12 veckorna">
+ <line x1="${pl}" x2="${W-pl}" y1="${H-pb}" y2="${H-pb}" stroke="var(--line)"/>
+ ${avg>0?`<line x1="${pl}" x2="${W-pl}" y1="${avgY}" y2="${avgY}" stroke="var(--mute)" stroke-dasharray="2 4" opacity=".6"/><text x="${W-pl}" y="${avgY-4}" text-anchor="end">snitt ${avg.toFixed(1).replace('.',',')}</text>`:''}
+ ${bars}</svg>
+ <div class="ds-lg"><span style="--c:var(--g)">Styrelse</span><span style="--c:var(--gold)">Sport</span><span style="--c:transparent;outline:1px dashed var(--g)">Denna vecka</span></div>
+ <div class="ds-l"><div><h4>Denna vecka · ${wk.length}</h4><ul>${srt(wk).slice(0,8).map(row).join('')||'<li class="empty" style="display:block">Inget avslutat än den här veckan.</li>'}</ul></div>
+ <div><h4>I ${MONL[+td.slice(5,7)-1]} · ${mo.length}</h4><ul>${srt(mo).slice(0,8).map(row).join('')||'<li class="empty" style="display:block">Inget avslutat än den här månaden.</li>'}</ul>
+ ${mo.length>8||T.length>mo.length?`<div class="more"><button class="link" data-fs="done">Visa alla klara uppgifter</button></div>`:''}</div></div></section>`}
 function vUppgifter(){
  let L=S.tasks.filter(t=>(f.area==='Alla'||t.area===f.area)&&(f.st==='all'||(f.st==='open'?t.status!=='Klart':f.st==='late'?late(t):t.status==='Klart'))&&(!f.q||t.title.toLowerCase().includes(f.q.toLowerCase())));
  L=f.st==='done'?L.sort((a,b)=>(b.done||'').localeCompare(a.done||'')):sortTasks(L);
@@ -371,7 +418,7 @@ function vUppgifter(){
  <div class="filters">${['Alla','Styrelse','Sport'].map(a=>`<button data-fa="${a}" aria-pressed="${f.area===a}">${a}</button>`).join('')}<span style="width:8px"></span>
  ${[['open','Öppna'],['late','Försenade'],['done','Klara'],['all','Alla']].map(([k,l])=>`<button data-fs="${k}" aria-pressed="${f.st===k}">${l}</button>`).join('')}
  <input type="search" id="q" placeholder="Sök uppgift" value="${esc(f.q)}" aria-label="Sök uppgift"></div>
- <section class="card"><ul class="list">${L.map(taskRow).join('')||'<li class="empty">Inga uppgifter i den här vyn.</li>'}</ul></section>`}
+ ${doneStats()}<section class="card"><ul class="list">${L.map(taskRow).join('')||'<li class="empty">Inga uppgifter i den här vyn.</li>'}</ul></section>`}
 
 function vMoten(){
  const t=today(),M=[...S.meetings].sort((a,b)=>b.date.localeCompare(a.date)),up=M.filter(m=>m.date>=t).reverse(),past=M.filter(m=>m.date<t);
