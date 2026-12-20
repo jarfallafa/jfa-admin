@@ -106,7 +106,7 @@ async function syncNotion(D, token) {
   do {
     const r = await fetch(`https://api.notion.com/v1/data_sources/${NOTION_DS}/query`, {
       method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Notion-Version': NV, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ page_size: 100, start_cursor: cursor, filter: { and: [{ property: 'Område', select: { equals: 'JFA' } }, { or: [{ property: 'Status', status: { does_not_equal: 'Klart' } }, { timestamp: 'last_edited_time', last_edited_time: { after: since } }] }] } }),
+      body: JSON.stringify({ page_size: 100, start_cursor: cursor, filter: { and: [{ property: 'Område', select: { equals: 'JFA' } }, { or: [{ property: 'Status', select: { does_not_equal: 'Klart' } }, { timestamp: 'last_edited_time', last_edited_time: { after: since } }] }] } }),
     });
     const j = await r.json(); if (!r.ok) throw new Error('Notion: ' + (j.message || r.status));
     pages.push(...j.results); cursor = j.has_more ? j.next_cursor : undefined;
