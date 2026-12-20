@@ -774,9 +774,9 @@ function vSponsring(){
  <h3 style="margin-top:14px">Material</h3><div class="docs">${docs.map(d=>`<div class="doc">${url(d.url)?`<a href="${esc(url(d.url))}" target="_blank" rel="noopener">${esc(d.title)}</a>`:`<b>${esc(d.title)}</b>`}<small>${esc(d.note||'')}</small></div>`).join('')||'<p class="empty">Inget material än.</p>'}</div></section></div>`}
 
 /* ================= LOK-stöd (preliminär beräkning från lagens kalendrar) ================= */
-const LOKDEF={z:3.3,led:20,led2:5,narv:70,ovr:false};
-function lokCfg(){try{return{...LOKDEF,...JSON.parse(localStorage.getItem('jfaLok')||'{}')}}catch(e){return{...LOKDEF}}}
-function lokSave(c){try{localStorage.setItem('jfaLok',JSON.stringify(c))}catch(e){}}
+const LOKDEF={z:3.3,led:20,led2:5,narv:85,ovr:false};
+function lokCfg(){try{const c={...LOKDEF,...JSON.parse(localStorage.getItem('jfaLok')||'{}')};if(c.narv===70&&!c.v2)c.narv=85;return c}catch(e){return{...LOKDEF}}}
+function lokSave(c){try{localStorage.setItem('jfaLok',JSON.stringify({...c,v2:1}))}catch(e){}}
 let LOKP=null;
 function lokHalves(){const t=today(),y=+t.slice(0,4),h2=+t.slice(5,7)>=7;const cur=h2?{y,h:2}:{y,h:1};const prev=h2?{y,h:1}:{y:y-1,h:2};const next=h2?{y:y+1,h:1}:{y,h:2};
  const lab=x=>(x.h===1?'Våren ':'Hösten ')+x.y,rng=x=>x.h===1?[x.y+'-01-01',x.y+'-06-30']:[x.y+'-07-01',x.y+'-12-31'],due=x=>x.h===1?'25 aug '+x.y:'15 feb '+(x.y+1);
@@ -810,7 +810,7 @@ function vLok(){
  return`<div class="head"><div><h2>LOK-stöd</h2><p>Preliminär beräkning från lagens kalendrar i 360Player · bara för styrelsen</p></div></div>
  <div class="filters">${H.map(h=>`<button data-lokp="${h.key}" aria-pressed="${h.key===P.key}">${h.label}</button>`).join('')}<span style="color:var(--mute);font-size:13px;margin-left:6px">Ansökan senast ${P.due}</span></div>
  ${partial?`<div class="card" style="margin-bottom:12px;border-color:var(--gold)">Kalendern innehåller aktiviteter från ${esc(fmt(calFrom.slice(0,10)))} – tidigare delar av perioden saknas tills nattens synk har hämtat hela halvåret.</div>`:''}
- <div class="kpis"><div class="kpi"><b>${kr(tot)}</b><span>preliminärt LOK-stöd ${esc(P.label.toLowerCase())}</span></div>
+ <div class="kpis"><div class="kpi"><b>${kr(tot)}</b><span>preliminärt LOK-stöd ${esc(P.label.toLowerCase())} vid ${c.narv} % närvaro</span><small>${(()=>{const t=n=>lokCalc({...c,narv:n},P.range).reduce((a,x)=>a+x.kr,0);return'80 %: '+kr(t(80))+' · 90 %: '+kr(t(90))})()}</small></div>
  <div class="kpi"><b>${kr(done)}</b><span>genomfört hittills</span><small>${kr(tot-done)} planerat framåt</small></div>
  <div class="kpi"><b>${n.toLocaleString('sv-SE')}</b><span>sammankomster som räknas</span></div>
  <div class="kpi"><b>${dt.toLocaleString('sv-SE')}</b><span>deltagartillfällen (uppskattat)</span></div></div>
