@@ -53,7 +53,10 @@ export default async function handler(req, res) {
     const old = await (await fetch(SUPABASE_URL + '/rest/v1/records?coll=eq.lagkal&select=id,data', { headers: H })).json();
     if (!Array.isArray(src) || !Array.isArray(old)) throw new Error('Supabase: kunde inte läsa kalenderkällor');
     const byTeam = new Map(old.map(r => [r.data.oldId || r.data.team, r]));
-    const from = Math.floor(Date.now() / 1000) - 30 * 86400; // 30 dagar bakåt
+    // Från början av föregående halvår, så att LOK-stödet för det senaste halvåret kan räknas fullt ut
+    const nowD = new Date(); const half = nowD.getUTCMonth() < 6 ? 0 : 6;
+    const startPrev = half === 6 ? Date.UTC(nowD.getUTCFullYear(), 0, 1) : Date.UTC(nowD.getUTCFullYear() - 1, 6, 1);
+    const from = Math.floor(startPrev / 1000);
     const syncedAt = new Date().toISOString().slice(0, 19) + 'Z';
     const result = {};
     for (const { data: k } of src) {
