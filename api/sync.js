@@ -163,7 +163,7 @@ async function syncArshjul(D) {
       const oid = `aw-${e.oldId || r.id}-${y}`; const area = /^(sport|lag)$/i.test(String(e.ring || '')) ? 'Sport' : 'Styrelse';
       const coll = area === 'Styrelse' ? 'boardtasks' : 'tasks';
       if (!(await D.byOld(coll, oid))) {
-        await D.put(coll, oid, { title: String(e.title).slice(0, 200), area, status: 'Att göra', prio: 'Medel', due: en, who: String(e.who || ''), link: '', note: ('Från årshjulet' + (e.note ? ': ' + e.note : '')).slice(0, 500), src: 'Årshjul', done: '', updated: Date.now() });
+        await D.put(coll, oid, { title: (String(e.title) + (/^\d{1,2}:\d{2}$/.test(e.time || '') ? ' kl. ' + e.time : '')).slice(0, 200), time: /^\d{1,2}:\d{2}$/.test(e.time || '') ? e.time : '', area, status: 'Att göra', prio: 'Medel', due: en, who: String(e.who || ''), link: '', note: ('Från årshjulet' + (e.note ? ': ' + e.note : '')).slice(0, 500), src: 'Årshjul', done: '', updated: Date.now() });
         n++;
       }
       made.push(String(y)); changed = true;
