@@ -151,6 +151,7 @@ async function syncArshjul(D) {
   const ok = d => /^\d{4}-\d{2}-\d{2}$/.test(d || ''); let n = 0;
   for (const r of rows) {
     const e = r.data || {}; if (!ok(e.start) || !e.title) continue;
+    if (/^lag$/i.test(e.ring || '') && e.team && !/^(alla lag|11–15 år)$/i.test(e.team)) continue; // lagens egna punkter blir inga klubbuppgifter
     const rec = e.recurring === true || e.recurring === 'Ja';
     const end0 = ok(e.end) && e.end >= e.start ? e.end : e.start;
     const span = Math.round((Date.parse(end0) - Date.parse(e.start)) / 86400000);
@@ -159,7 +160,7 @@ async function syncArshjul(D) {
     for (const y of years) {
       const s0 = rec ? y + e.start.slice(4) : e.start; const d = new Date(s0 + 'T12:00:00'); d.setDate(d.getDate() + Math.max(0, span)); const en = d.toLocaleDateString('sv-SE');
       if (s0 > ahead || en < today || made.includes(String(y))) continue;
-      const oid = `aw-${e.oldId || r.id}-${y}`; const area = String(e.ring || '').toLowerCase() === 'sport' ? 'Sport' : 'Styrelse';
+      const oid = `aw-${e.oldId || r.id}-${y}`; const area = /^(sport|lag)$/i.test(String(e.ring || '')) ? 'Sport' : 'Styrelse';
       const coll = area === 'Styrelse' ? 'boardtasks' : 'tasks';
       if (!(await D.byOld(coll, oid))) {
         await D.put(coll, oid, { title: String(e.title).slice(0, 200), area, status: 'Att göra', prio: 'Medel', due: en, who: String(e.who || ''), link: '', note: ('Från årshjulet' + (e.note ? ': ' + e.note : '')).slice(0, 500), src: 'Årshjul', done: '', updated: Date.now() });
