@@ -32,3 +32,7 @@ Repot innehåller bara kod – inga personuppgifter. All data (spelare, föräld
 - **Verktyg och sidor**: sidor som tidigare låg i Claude ligger i samlingen `sidor` (`{titel, html}`) och öppnas med `#sida:<id>`. De hämtas först när de öppnas och visas i en ram utan åtkomst till inloggningen. Läs in nya med "Läs in sidor från fil".
 - **Anmälningar** (`#anmalningar`, samlingen `anmalningar`): exporterade svar från 360Player. Bara namn, födelseår och datum sparas per formulär. Nya sökande till provspel 2027 kan läggas till i `prospects`.
 - **Avgifter** (`#avgifter`, samlingen `avgifter`: `fakturor`, `undantag`, `koppling`, `plan`): fakturaexport från 360Player jämförs med spelarlistan. Inga fakturor skapas härifrån.
+
+## Träningstider och Notion (båda hållen)
+
+**api/tider-notion.js** synkar samlingarna `tider`, `matcher` och `tidersommar` med databasen "Träningstider och matcher (synkas med JFA Admin)" i Notion. Synken körs när en träningstidssida öppnas, efter varje ändring, varje minut medan sidan är öppen, med Uppdatera-knappen och varje natt. Har samma fält ändrats på båda sidor vinner den senaste ändringen. Saknas fler än 10 rader i Notion tas inget bort här. Synkens minne ligger i samlingen `tidernotion`.

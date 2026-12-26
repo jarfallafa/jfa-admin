@@ -107,7 +107,7 @@
   const coll = c => { let m = store.get(c); if (!m) store.set(c, m = new Map()); return m; };
   const clean = d => { const o = { ...(d || {}) }; delete o.oldId; return o; };
   // Stora sidor hämtas bara när de öppnas, inte vid inloggningen
-  const LAZY = ['sidor'];
+  const LAZY = ['sidor', 'tidernotion'];
   const docIdOf = r => (r.data && r.data.oldId != null && r.data.oldId !== '') ? String(r.data.oldId) : String(r.id);
 
   function put(r) {
@@ -176,7 +176,7 @@
     await load(); const { client } = await ready;
     const rid = await ridFor(c, id), row = { id: rid, coll: c, data: { ...JSON.parse(JSON.stringify(data ?? {})), oldId: id } };
     const { error } = await client.from('records').upsert(row); if (error) throw fail(error);
-    put({ ...row, updated_at: '' }); emit(c);
+    put({ ...row, updated_at: '' }); emit(c); nSoon();
   }
   async function remove(c, id) {
     await load(); const { client } = await ready; const v = coll(c).get(id); if (!v) return;
@@ -256,6 +256,32 @@
     }
     return { text: text || 'Det blev för många steg. Dela upp frågan och försök igen.' };
   }
+
+  /* ---------- Träningstider ↔ Notion: körs när sidan öppnas, efter varje ändring och varje minut medan sidan syns ---------- */
+  let nT = 0, nRun = false, nAgain = false, nPill = null;
+  function nSay(t, bad) {
+    if (!nPill) { nPill = document.createElement('button'); nPill.type = 'button'; nPill.id = 'nPill'; nPill.title = 'Synka med Notion nu'; nPill.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:50;font:600 12px/1.3 Inter,Montserrat,system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.15);cursor:pointer;max-width:min(340px,80vw);text-align:left'; nPill.onclick = () => nSync(); document.body.appendChild(nPill); }
+    nPill.textContent = t; nPill.style.background = bad ? '#fff1ee' : '#fff'; nPill.style.color = bad ? '#8f1d0c' : '#1d4a12';
+  }
+  async function nSync() {
+    if (nRun) { nAgain = true; return; } nRun = true; clearTimeout(nT);
+    try {
+      for (let i = 0; i < 6; i++) {
+        nSay('Notion: synkar …');
+        const r = await fetch(API + '/api/tider-notion', { method: 'POST', headers: { Authorization: 'Bearer ' + await window.__jfaShim.token() } });
+        const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'fel ' + r.status);
+        if (j.franNotion || j.borttagna) await full();
+        if (j.busy) { await new Promise(z => setTimeout(z, 4000)); continue; }
+        const kl = new Date().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+        if (j.stopp) nSay('Notion: ' + j.stopp, true); else if (j.fel) nSay(`Notion: synkad ${kl}, men ${j.fel} ${j.fel === 1 ? 'rad' : 'rader'} i Notion behöver rättas (se Synkstatus)`, true); else nSay('Notion: synkad ' + kl);
+        if (!j.more) break;
+      }
+    } catch (e) { nSay('Notion: kunde inte synka. Tryck för att försöka igen.', true); console.warn('Notion-synk:', e.message); }
+    nRun = false; if (nAgain) { nAgain = false; nSoon(); }
+  }
+  const nOn = () => EMB && EMB.colls.some(c => ['tider', 'matcher', 'tidersommar'].includes(c));
+  function nSoon() { if (!nOn()) return; clearTimeout(nT); nT = setTimeout(nSync, 2500); }
+  if (nOn()) load().then(async () => { if (!(await user.canEdit())) return; nSync(); setInterval(() => { if (!document.hidden) nSync(); }, 60000); }).catch(() => {});
 
   window.claude = {
     async use(cap) {

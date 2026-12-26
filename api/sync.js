@@ -5,6 +5,8 @@
 // Körs av en inloggad admin (Uppdatera-knappen) eller av Vercel Cron varje natt.
 // Hemligheter finns bara som miljövariabler i Vercel:
 //   JOTFORM_API_KEY, NOTION_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_KEY, CRON_SECRET
+import { syncTider } from './tider-notion.js';
+export const config = { maxDuration: 60 };
 const FORM_AV = '263072418887063', FORM_SA = '262795066340057', SERIE_FORM = '263372250270046';
 const NOTION_DS = 'eac311df-2772-4603-b70b-03ecd9a3db8d', NV = '2025-09-03';
 const ALLOWED = /^https:\/\/((jfa-)?admin\.jarfallafa\.se|jfa-admin(-[a-z0-9-]+)?\.vercel\.app)$/;
@@ -188,6 +190,7 @@ export default async function handler(req, res) {
     } else fails.push('Jotform-nyckel saknas i Vercel');
     if (NOTION_TOKEN) {
       try { const n = await syncNotion(D, NOTION_TOKEN); parts.push(n.nNew || n.nUpd ? `${n.nNew} nya och ${n.nUpd} ändrade uppgifter från Notion` : 'uppgifterna är redan aktuella'); } catch (e) { fails.push('Notion: ' + e.message); }
+      try { const t = await syncTider({ url: SUPABASE_URL, key: SUPABASE_SERVICE_KEY, token: NOTION_TOKEN, budgetMs: 20000 }); const k = t.franNotion + t.tillNotion + t.borttagna; if (k) parts.push(`${k} ${k === 1 ? 'träningstid synkad' : 'träningstider synkade'} med Notion`); } catch (e) { fails.push('Träningstider i Notion: ' + e.message); }
     } else fails.push('Notion-nyckel saknas i Vercel');
     try { const a = await syncArshjul(D); if (a) parts.push(`${a} ${a === 1 ? 'ny uppgift' : 'nya uppgifter'} från årshjulet`); } catch (e) { fails.push('Årshjul: ' + e.message); }
     const summary = parts.join(', ') + (fails.length ? ` (kunde inte nå ${fails.map(f => f.split(':')[0]).join(' och ')})` : '');
