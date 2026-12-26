@@ -8,7 +8,7 @@
  * Nya dokument får ett fast UUID räknat från samling + id, så samma dokument alltid
  * hamnar på samma rad.
  *
- * Funktioner som bara finns i Claude (fråga Claude, MCP-synk, nedladdningar via appen,
+ * Fråga Claude går via api/claude.js. Funktioner som bara finns i Claude (MCP-synk, nedladdningar via appen,
  * skrivbordsappen) svarar som "finns inte" – sidan visar då sina egna meddelanden.
  */
 (() => {
@@ -225,11 +225,39 @@
     canEdit: async () => { await ready; return ['owner', 'admin'].includes(role()); },
   };
 
+  /* ---------- Fråga Claude: samtalet går via /api/claude, verktygen körs här i webbläsaren ---------- */
+  const API = /\.vercel\.app$/.test(location.hostname) ? '' : 'https://jfa-admin.vercel.app';
+  async function sample(messages, { tools = [], signal, onText } = {}) {
+    const msgs = messages.map(m => ({ role: m.role, content: m.content }));
+    const defs = tools.map(t => ({ name: t.name, description: t.description, input_schema: t.inputSchema || { type: 'object', properties: {} } }));
+    let text = '';
+    for (let i = 0; i < 12; i++) {
+      const r = await fetch(API + '/api/claude', { method: 'POST', signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await window.__jfaShim.token() }, body: JSON.stringify({ messages: msgs, tools: defs }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'Claude kunde inte nås (' + r.status + ').');
+      const C = Array.isArray(j.content) ? j.content : [];
+      const t = C.filter(b => b.type === 'text').map(b => b.text).join('');
+      if (t) { text = t; if (onText) onText({ text }); }
+      if (j.stop_reason !== 'tool_use') return { text: text + (j.stop_reason === 'max_tokens' ? '\n\nSvaret blev för långt och klipptes av.' : '') };
+      msgs.push({ role: 'assistant', content: C });
+      const out = [];
+      for (const b of C.filter(b => b.type === 'tool_use')) {
+        if (signal && signal.aborted) throw new DOMException('Avbrutet', 'AbortError');
+        const tl = tools.find(x => x.name === b.name);
+        try { if (!tl) throw new Error('Okänt verktyg'); const v = await tl.execute(b.input || {}); out.push({ type: 'tool_result', tool_use_id: b.id, content: (JSON.stringify(v) || 'ok').slice(0, 60000) }); }
+        catch (e) { out.push({ type: 'tool_result', tool_use_id: b.id, is_error: true, content: String(e && e.message || e) }); }
+      }
+      msgs.push({ role: 'user', content: out });
+    }
+    return { text: text || 'Det blev för många steg. Dela upp frågan och försök igen.' };
+  }
+
   window.claude = {
     async use(cap) {
       if (cap === 'db') { await ready; return db; }
       if (cap === 'user') { await ready; return user; }
       if (cap === 'downloads' && EMB) return downloads;
+      if (cap === 'sample' && !EMB) { await ready; return sample; }
       throw new Error(cap + ' finns bara i Claude');
     },
   };

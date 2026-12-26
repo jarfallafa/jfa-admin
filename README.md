@@ -21,6 +21,8 @@ Styrelsens och sportens gemensamma arbetsyta för Järfälla Football Academy �
    ```
 3. Committa – Vercel publicerar automatiskt.
 
-Funktioner som bara finns i Claude (fråga Claude-rutan, Uppdatera-synken via Jotform/Notion, skrivbordsappen) visar sina egna meddelanden här.
+Fråga Claude-rutan går via **api/claude.js** och kräver miljövariabeln `ANTHROPIC_API_KEY` i Vercel. Bara admin kan använda den.
+
+Funktioner som bara finns i Claude (Uppdatera-synken via Jotform/Notion, skrivbordsappen) visar sina egna meddelanden här.
 
 Repot innehåller bara kod – inga personuppgifter. All data (spelare, föräldrar, avtal) ligger i Supabase och visas först efter inloggning.
