@@ -106,10 +106,12 @@
   let lastAt = '', loaded = null;
   const coll = c => { let m = store.get(c); if (!m) store.set(c, m = new Map()); return m; };
   const clean = d => { const o = { ...(d || {}) }; delete o.oldId; return o; };
+  // Stora sidor hämtas bara när de öppnas, inte vid inloggningen
+  const LAZY = ['sidor'];
   const docIdOf = r => (r.data && r.data.oldId != null && r.data.oldId !== '') ? String(r.data.oldId) : String(r.id);
 
   function put(r) {
-    if (!r || !r.coll || (EMB && !EMB.colls.includes(r.coll))) return;
+    if (!r || !r.coll || LAZY.includes(r.coll) || (EMB && !EMB.colls.includes(r.coll))) return;
     const m = coll(r.coll), id = docIdOf(r);
     m.set(id, { rid: r.id, data: r.data || {} });
     if (r.updated_at && r.updated_at > lastAt) lastAt = r.updated_at;
@@ -118,7 +120,7 @@
     const { client } = await ready; const rows = []; let from = 0;
     for (;;) {
       let q = client.from('records').select('id,coll,data,updated_at').order('updated_at').range(from, from + 999);
-      if (EMB) q = q.in('coll', EMB.colls);
+      if (EMB) q = q.in('coll', EMB.colls); else for (const c of LAZY) q = q.neq('coll', c);
       if (since) q = q.gt('updated_at', since);
       const { data, error } = await q; if (error) throw error;
       rows.push(...data); if (data.length < 1000) break; from += 1000;
@@ -186,7 +188,10 @@
   function docRef(c, id) {
     return {
       id, path: c + '/' + id,
-      async get() { await load(); return dsnap(c, id); },
+      async get() {
+        if (LAZY.includes(c)) { const { client } = await ready; const { data, error } = await client.from('records').select('data').eq('id', await ridFor(c, id)).maybeSingle(); if (error) throw fail(error); return { id, exists: !!data, data: () => (data ? clean(data.data) : undefined) }; }
+        await load(); return dsnap(c, id);
+      },
       async set(data, opt) { await load(); const cur = coll(c).get(id); await write(c, id, opt && opt.merge && cur ? { ...clean(cur.data), ...data } : data); },
       async update(patch) { await load(); const cur = coll(c).get(id); if (!cur) { const e = new Error('Dokumentet finns inte'); e.code = 'not_found'; throw e; } await write(c, id, { ...clean(cur.data), ...patch }); },
       async delete() { await remove(c, id); },

@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8>
 <meta name="robots" content="noindex,nofollow">
 <script src="config.js"></script>
-<script src="shim.js?v=20261226c"></script><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.kp-sub{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.kp-sub button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;min-height:38px;font-weight:600;cursor:pointer}.kp-sub button[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff}
+<script src="shim.js?v=20261226d"></script><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.kp-sub{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.kp-sub button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;min-height:38px;font-weight:600;cursor:pointer}.kp-sub button[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff}
 .kp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.kp-c{position:relative}.kp-c h4{margin:8px 0 4px;font:700 20px/1.15 "Barlow Condensed",sans-serif}.kp-c p{margin:0;color:var(--mute);font-size:14px}
 .kp-x{position:absolute;top:8px;right:8px;border:0;background:none;color:var(--mute);font-size:20px;width:32px;height:32px;border-radius:8px;cursor:pointer}.kp-x:hover{background:var(--soft)}
 button.chip{cursor:pointer;min-height:28px}.kp-add{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:12px;border:1px dashed var(--line);border-radius:14px}.kp-add input,.kp-add select{flex:1 1 200px;min-height:44px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}.kp-add select{flex:0 1 170px}
@@ -157,7 +157,7 @@ a.ext{text-decoration:none;color:inherit;display:inline-flex;align-items:center;
 <header class="top">
  <div class="in"><img src="logo.png" alt="Järfälla Football Academy" width="46" height="50"><img class="topbadge" src="jfa-badge.png" alt="Märket med JFA-bocken" width="64" height="64"><div style="flex:1"><h1>JFA Admin</h1><p>Styrelse och sport – allt som behöver fixas, på ett ställe</p></div><div class="sync"><button type="button" class="syncbtn" id="syncBtn" hidden>↻ Uppdatera</button><small id="syncInfo"></small></div></div>
  <nav class="nav" id="nav">
-  <a href="#mittlag">Mitt lag</a><a href="#oversikt">Översikt</a><a href="#traningstider">Träningstider</a><a href="#kalender">Kalender</a><a href="#kansliet">Kansliet</a><a href="#styrelse">Styrelse</a><a href="#uppgifter">Uppgifter</a><a href="#moten">Möten</a><a href="#beslut">Beslut</a><a href="#arshjul">Årshjul</a><a href="#lag">Lag</a><a href="#ledare">Ledare</a><a href="#spelare">Spelare</a><a href="#provspel">Provspel</a><a href="#vagar">Made in Järfälla</a><a href="#sponsring">Sponsring</a><a href="#ekonomi">Ekonomi</a><a href="#lok">LOK-stöd</a><a href="#organisation">Organisation</a><a href="#ansvar">Ansvar</a><a href="#avtal">Avtal &amp; samtycke</a><a href="#dokument">Dokument</a><a href="#kompassen">Kompassen</a><a href="https://claude.ai/artifact/8kfGYFwAEwESSXTn6aF6Dj" target="_blank" rel="noopener">Årshjul ↗</a><a href="https://lidianamaan6-ovningsbanken.github.io/ovningsfabriken/app/app.html" target="_blank" rel="noopener">Övningsfabriken ↗</a>
+  <a href="#mittlag">Mitt lag</a><a href="#oversikt">Översikt</a><a href="#traningstider">Träningstider</a><a href="#kalender">Kalender</a><a href="#kansliet">Kansliet</a><a href="#styrelse">Styrelse</a><a href="#uppgifter">Uppgifter</a><a href="#moten">Möten</a><a href="#beslut">Beslut</a><a href="#arshjul">Årshjul</a><a href="#lag">Lag</a><a href="#ledare">Ledare</a><a href="#spelare">Spelare</a><a href="#anmalningar">Anmälningar</a><a href="#provspel">Provspel</a><a href="#vagar">Made in Järfälla</a><a href="#sponsring">Sponsring</a><a href="#ekonomi">Ekonomi</a><a href="#avgifter">Avgifter</a><a href="#lok">LOK-stöd</a><a href="#organisation">Organisation</a><a href="#ansvar">Ansvar</a><a href="#avtal">Avtal &amp; samtycke</a><a href="#dokument">Dokument</a><a href="#kompassen">Kompassen</a><a href="https://lidianamaan6-ovningsbanken.github.io/ovningsfabriken/app/app.html" target="_blank" rel="noopener">Övningsfabriken ↗</a>
  </nav>
 </header>
 <main id="main"><p class="empty">Laddar JFA Admin …</p></main>
@@ -165,6 +165,7 @@ a.ext{text-decoration:none;color:inherit;display:inline-flex;align-items:center;
 <style id="jfa-tt-css">.ttsec{padding:0 max(4vw,16px) 40px}.ttsec[hidden],.ttsec iframe[hidden]{display:none}.ttsec iframe{display:block;width:100%;height:calc(100vh - 130px);min-height:600px;border:1px solid var(--line);border-radius:16px;background:var(--card)}#kbsec iframe{height:1500px}body.ttmode main{max-width:none;padding-bottom:0}@media(min-width:960px){.ttsec{padding:0 34px 40px}}</style>
 <section class="ttsec" id="ttsec" hidden></section>
 <section class="ttsec" id="kbsec" hidden></section>
+<section class="ttsec" id="sidsec" hidden></section>
 <div class="panel" id="panel" hidden><form class="form" id="form" autocomplete="off"></form></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <style id="jfa-skin-css">
@@ -307,7 +308,9 @@ html.skin-ljus .lgb{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08) inset}h
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const url=u=>/^https:\/\//.test(u||'')?u:'';
+/* Gamla länkar till Claude-sidor som ligger i databasen leds om till sidorna här */
+const CLMAP={'8kfGYFwAEwESSXTn6aF6Dj':'arshjul',HbwaonnBvtMXHj9kpHhjyR:'organisation','8k1VeNLYDeY6CS9c1FL1kY':'sida:systemkarta',JWguoTVdTzzTaaUsdakYMy:'kompassen','15y6jCziZsoDrhAfZL36t4':'kompassen',Jg3FyNHnwSeCKXjbeZkxW1:'sida:budget-sporten',AVEaZ7CQ3QFNYjpFku6pPZ:'traningstider',KWCvLADGwxVFmuDWEbxoHo:'oversikt',CN8dYMTGPNPwJz3F3gNZPC:'sida:dataskydd',G5bbvGUor13HMDvqh2Lvyi:'sida:knatteskola',QC1fJkwn8fL82nKM1cMY43:'sida:instagram','8zVGaPsvTzuLJFTjdHQmwJ':'https://docs.google.com/document/d/1_GiSaRarztjsbqIGjg-ckPHCGXwpdf5h_gE3nUs0gbs/edit'};
+const url=u=>{const m=/^https:\/\/claude\.ai\/(?:artifact|public\/artifacts)\/([\w-]+)/.exec(u||'');if(m&&CLMAP[m[1]]){const x=CLMAP[m[1]];return x.startsWith('https:')?x:location.origin+location.pathname+'#'+x}return/^https:\/\//.test(u||'')?u:''};
 const extLink=(u,inner,label)=>url(u)?`<a class="ext" href="${esc(url(u))}" target="_blank" rel="noopener" title="${esc(label)}" aria-label="${esc(label)}">${inner}<span aria-hidden="true"> ↗</span></a>`:inner;
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});
 const addD=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toLocaleDateString('sv-SE')};
@@ -488,7 +491,7 @@ document.addEventListener('submit',async ev=>{const fm=ev.target.closest('form[d
  render()});
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-roll-lock]')){ROLLER=null;ROLLER_MSG='';render()}});
 /* ---------- shared helpers for new tabs ---------- */
-const TIDER_URL='https://claude.ai/artifact/AVEaZ7CQ3QFNYjpFku6pPZ',TIDER_GH='https://jarfallafa.github.io/jfa-bokning/traningstider.html';
+const TIDER_URL='#traningstider',TIDER_GH='https://jarfallafa.github.io/jfa-bokning/traningstider.html';
 const ROLES=['Klubbchef','Akademichef','Fotbollsutvecklare','Cheftränare','Huvudtränare','Assisterande tränare','Hjälptränare','Tränare','Målvaktstränare','Fystränare','Individuell tränare','Lagledare','Lagkassör','Koordinator','Övrigt'];
 const EDU=['Ej registrerad','SvFF D','UEFA C','UEFA B Youth','UEFA B','UEFA A','UEFA Elite Youth A','UEFA Pro','Annan'];
 const COURSES=['SvFF D-utbildning','UEFA C','UEFA B Youth','UEFA B','UEFA A','Målvaktstränarutbildning','Fystränarutbildning','Trygg idrott (RF-SISU)','HLR och första hjälpen','StFF Tränarakademin','JFA ledarutbildning'];
@@ -969,10 +972,10 @@ function render(){
  if(document.activeElement&&document.activeElement.isContentEditable&&document.activeElement.dataset.ke)return;
  document.querySelectorAll('#nav a[href^="#"]').forEach(a=>{if(a.getAttribute('href')==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const q=document.activeElement&&document.activeElement.id==='q';const pos=q?document.activeElement.selectionStart:0;
- document.body.classList.toggle('wmode',route==='idag');$('main').innerHTML=V[route]();showTT();
+ document.body.classList.toggle('wmode',route==='idag');$('main').innerHTML=V[route]();showTT();showSida();
  if(q){const i=$('q');if(i){i.focus();i.setSelectionRange(pos,pos)}}
 }
-function go(){const h=location.hash.slice(1);route=V[h]&&allowed(h)?h:home();f.q='';render()}
+function go(){let h=location.hash.slice(1);if(h.startsWith('sida:')){SID=h.slice(5);h='sida'}route=V[h]&&allowed(h)?h:home();f.q='';render()}
 window.addEventListener('hashchange',go);
 
 /* ---------- forms ---------- */
@@ -1162,49 +1165,48 @@ $('syncBtn').addEventListener('click',runSync);
 
 
 /* ================= JFA Admin 2.0: navet, sök, verktyg, ångra ================= */
-const ART='https://claude.ai/artifact/';
+const DRV='https://drive.google.com/file/d/',BOKA='https://boka.jarfallafa.se/';
+/* [namn, adress, beskrivning, nivå]. '#…' öppnas här i JFA Admin. '#sida:…' ligger i samlingen sidor, bakom inloggningen. */
 const TOOLS=[
  {g:'Planering och styrning',items:[
-  ['Årshjul',ART+'8kfGYFwAEwESSXTn6aF6Dj','Hela årets aktiviteter för styrelse och sport'],
-  ['JFA Kompassen',ART+'15y6jCziZsoDrhAfZL36t4','Strategi, styrelse och hållbarhet'],
-  ['JFA 2027 – mål och Kvalitetsklubb',ART+'AzCWKSZdo7Fxbg39Et8F4L','Styrelsens mål och arbetet mot Kvalitetsklubb'],
-  ['Organisation 2027',ART+'HbwaonnBvtMXHj9kpHhjyR','Vem gör vad i föreningen'],
-  ['Systemkarta',ART+'8k1VeNLYDeY6CS9c1FL1kY','Hur alla JFA:s system hänger ihop'],
-  ['Dataskydd och AI-policy',ART+'CN8dYMTGPNPwJz3F3gNZPC','Regler för personuppgifter och AI'],
-  ['Krishanteringsplan',ART+'1nxe1zANoG54jPGqNUZDBu','Vad vi gör när något allvarligt händer']]},
+  ['Årshjul','#arshjul','Hela årets aktiviteter för styrelse och sport'],
+  ['JFA Kompassen','#kompassen','Strategi, styrelse och hållbarhet'],
+  ['JFA 2027 – mål och Kvalitetsklubb','#sida:mal-2027','Styrelsens mål och arbetet mot Kvalitetsklubb'],
+  ['Organisation 2027','#organisation','Vem gör vad i föreningen, och tränare per lag'],
+  ['Systemkarta','#sida:systemkarta','Hur alla JFA:s system hänger ihop'],
+  ['Dataskydd och AI-policy','#sida:dataskydd','Regler för personuppgifter och AI'],
+  ['Krishanteringsplan','#sida:krisplan','Vad vi gör när något allvarligt händer']]},
  {g:'Sport och spelarutveckling',items:[
-  ['Träningstider',ART+'AVEaZ7CQ3QFNYjpFku6pPZ','Vintertider 2026/27 per lag'],
-  ['Kanslibokning','https://boka.jarfallafa.se/kansli.html','Boka lokalen på Mäldgatan 14 – utan inloggning'],
-  ['Spelarutvecklingsmodell',ART+'USvSk6dLvoTsXVRY7tmoXo','Data, samtal och miljö'],
-  ['Biobanding',ART+'AvRi6r454srqFWNNQ1WLzc','Mognadsgruppering av spelare'],
-  ['Knatteskola 2027',ART+'G5bbvGUor13HMDvqh2Lvyi','Verksamhetsplan för de yngsta'],
-  ['Tränarorganisation',ART+'Ek9DNCXzfxpzSwWxhuCHKi','Tränare per lag och nivå'],
+  ['Träningstider','#traningstider','Vinter, sommar och matcher på Tallbohov'],
+  ['Spelarutvecklingsmodell','#sida:spelarutvecklingsmodell','Data, samtal och miljö'],
+  ['Biobanding','#sida:biobanding','Räkna ut mognadsgrupp. Inget sparas'],
+  ['Knatteskola 2027','#sida:knatteskola','Verksamhetsplan för de yngsta'],
   ['Övningsfabriken','https://lidianamaan6-ovningsbanken.github.io/ovningsfabriken/app/app.html','Övningar och ledarutbildning'],
   ['ClubFlow','https://clubflow.se','IUP, belastning, speltid och matcher']]},
  {g:'Kansli och ledare',items:[
-  ['Ledarförteckning 2026/27',ART+'ABHu8QV8fLGy41q1gcDRYC','Alla ledare per lag'],
-  ['Rollbeskrivningar',ART+'GjNYGrY8RDq7B91m59ctnG','Lagets funktionärer: vem gör vad'],
-  ['Rollbeskrivningar – sport och styrelse','https://boka.jarfallafa.se/roller.html','PDF, öppnas med kod. Även under Dokument'],
-  ['Föräldratränare – utbildning',ART+'43g2GKDyKnwbyaoEdhskiV','Ledarutbildning för föräldratränare'],
-  ['Din roll som JFA-förälder',ART+'DbMednzqWvHSRxxcp4TZWX','Föräldrautbildning 1'],
-  ['Vid sidlinjen',ART+'T1TJwkoAofpQtadfhpYaqm','Föräldrautbildning 2'],
-  ['Talangvägen',ART+'KvkZj1tPPVs4Dt18x1bcSR','Föräldrautbildning 3']]},
+  ['Kansliet','#kansliet','Boka lokalen, förfrågningar och ärenden'],
+  ['Ledare','#ledare','Alla ledare per lag, avtal och registerutdrag'],
+  ['Rollbeskrivningar',BOKA+'roller.html','PDF, öppnas med kod. Även under Dokument'],
+  ['Föräldratränare – utbildning',DRV+'1Nrs8wEyhOb5UFvXsKw2AZxVtreyX6SXs/view','Ledarutbildning för föräldratränare (PDF)'],
+  ['Din roll som JFA-förälder',DRV+'1pnHN4TmkWsnNg8gcwm7z49pQfa2rawql/view','Föräldrautbildning 1 (PDF)'],
+  ['Vid sidlinjen',DRV+'1KgGLafRJl_HGazFI6qgFv4s9SfKOHpKr/view','Föräldrautbildning 2 (PDF)'],
+  ['Talangvägen',DRV+'1X_C29Pww1Gp3ZhYih7EXAN3mz3B5T2ny/view','Föräldrautbildning 3 (PDF)']]},
  {g:'Ekonomi och utrustning',items:[
-  ['JFA Dashboard',ART+'Ax387FbwfixafYcyRyuqcb','Nyckeltal för föreningen'],
-  ['Budget 2027 – sporten',ART+'Jg3FyNHnwSeCKXjbeZkxW1','Sportens budget'],
-  ['Lagbudget 2027',ART+'3EPi37T6oLKY9TbRkWiGk9','För lagledare och lagkassörer'],
-  ['Skills Academy – kostnader per lag',ART+'Cypb498MFdEP41Aky4fQi5','Fördelning 2026/27'],
-  ['Kappa matchkläder',ART+'6HWWU3uEoPDwcb6C8jYi21','Beställning per lag']]},
+  ['Avgifter 2027','#avgifter','Vilka som är fakturerade och vilka som inte har betalat'],
+  ['Budget 2027 – sporten','#sida:budget-sporten','Sportens budget med reglage, Excel och PDF'],
+  ['Lagbudget 2027',BOKA+'lagbudget-2027.html','För lagledare och lagkassörer'],
+  ['Skills Academy – kostnader per lag','#sida:skills-kostnader','Fördelning 2026/27'],
+  ['Kappa-kläder 2027',BOKA+'kappa-klader-2027.html','Matchkläder och ledarkläder']]},
  {g:'Kommunikation',items:[
-  ['Ramverk för lagens Instagram',ART+'QC1fJkwn8fL82nKM1cMY43','Regler för lagens konton'],
+  ['Ramverk för lagens Instagram','#sida:instagram','Regler för lagens konton'],
   ['jarfallafa.se','https://jarfallafa.se','Föreningens hemsida'],
-  ['Publika sidor (GitHub)','https://jarfallafa.github.io/jfa-bokning/','Träningstider, årshjul och serieanmälan'],
-  ['Serieanmälan 2027','https://jarfallafa.github.io/jfa-bokning/serieanmalan-2027.html','Formuläret som lagen fyller i']]},
+  ['JFA – Föreningen',BOKA+'admin.html','Öppen sida: kalender, möten och dokument'],
+  ['Serieanmälan 2027',BOKA+'serieanmalan-2027.html','Formuläret som lagen fyller i']]},
  {g:'System, förbund och arkiv',items:[
   ['360Player','https://app.360player.com/organization/56603','Spelare, ledare, närvaro och fakturor'],
   ['Fogis','https://fogis.svenskfotboll.se','Serier och matcher hos förbundet'],
   ['Jotform','https://www.jotform.com/inbox/263372250270046','Avtal, samtycken och anmälningar'],
-  ['Driftstatus','https://jarfallafa.github.io/jfa-bokning/status.html','Är alla tjänster uppe?'],
+  ['Driftstatus','https://boka.jarfallafa.se/status.html','Är alla tjänster uppe?'],
   ['PostHog – besök','https://eu.posthog.com/project/301943/dashboard/1189041','Besök på publika sidor, utan kakor'],
   ['JFA i Notion','https://app.notion.com/p/427bd421698a81988de4d9d1158fb345','Projekt och uppdrag'],
   ['Protokoll i Drive','https://drive.google.com/drive/folders/1E9f_IHFLzLZ_44dbxiz8_tS2mTaSHdKV','Alla protokoll'],
@@ -1212,10 +1214,23 @@ const TOOLS=[
   ['Avtal och samtycke i Drive','https://drive.google.com/drive/folders/1kvbwiLIjxOZI_t9x_UoKNzCDmDHaIul2','Signerade avtal per lag']]}
 ];
 const host=u=>{try{const h=new URL(u).hostname.replace(/^www\./,'');return h==='claude.ai'?'Claude':h}catch(e){return''}};
+const toolOk=u=>u[0]!=='#'||(u.startsWith('#sida:')?atLeast('admin'):allowed(u.slice(1)));
 function vVerktyg(){
- return`<div class="head"><div><h2>Verktyg och sidor</h2><p>Allt som rör JFA på ett ställe. Allt öppnas i en ny flik.</p></div></div>
- <p class="note">Sidor på Claude öppnas bara för den som har fått dem delade. Saknar du åtkomst, be klubbchefen dela sidan med dig.</p>
- ${TOOLS.map(G=>`<h3 class="dh">${esc(G.g)}</h3><div class="tools">${G.items.map(([n,u,d])=>`<a class="tool" href="${esc(url(u))}" target="_blank" rel="noopener"><span class="ti" aria-hidden="true">${esc(n.charAt(0))}</span><span><b>${esc(n)}</b><small>${esc(d)}</small><em>${esc(host(u))} ↗</em></span></a>`).join('')}</div>`).join('')}`}
+ return`<div class="head"><div><h2>Verktyg och sidor</h2><p>Allt som rör JFA på ett ställe. Sidor märkta JFA Admin öppnas här, övriga i en ny flik.</p></div></div>
+ ${TOOLS.map(G=>{const L=G.items.filter(x=>toolOk(x[1]));return L.length?`<h3 class="dh">${esc(G.g)}</h3><div class="tools">${L.map(([n,u,d])=>{const inn=u[0]==='#';return`<a class="tool" href="${esc(inn?u:url(u))}"${inn?'':' target="_blank" rel="noopener"'}><span class="ti" aria-hidden="true">${esc(n.charAt(0))}</span><span><b>${esc(n)}</b><small>${esc(d)}</small><em>${inn?'JFA Admin':esc(host(u))+' ↗'}</em></span></a>`}).join('')}</div>`:''}).join('')}
+ ${canWrite&&atLeast('admin')?`<p style="margin:26px 0 0;font-size:13px;color:var(--mute)"><button type="button" class="lnk" data-sidimp>Läs in sidor från fil</button> <span id="sidMsg" role="status"></span><input type="file" id="sidFil" accept=".json,application/json" hidden></p>`:''}`}
+/* Sidor som tidigare låg i Claude. Innehållet ligger i databasen, inte i koden, och visas i en ram utan åtkomst till inloggningen. */
+let SID='',SIDH={};
+V.sida=()=>{const t=TOOLS.flatMap(G=>G.items).find(x=>x[1]==='#sida:'+SID),h=SIDH[SID];
+ return`<div class="head"><div><h2>${esc(t?t[0]:'Sidan finns inte')}</h2><p>${esc(t?t[2]:'')}</p></div><a class="btn ghost" href="#verktyg" style="display:inline-flex;align-items:center;text-decoration:none">Verktyg och sidor</a></div>${h===undefined?'<p class="empty">Hämtar …</p>':h?'':'<p class="empty">Sidan är inte inlagd än, eller så saknar du behörighet. Fråga klubbchefen.</p>'}`};
+async function showSida(){const on=route==='sida';$('sidsec').hidden=!on;if(on)document.body.classList.add('ttmode');if(!on)return;const id=SID;
+ if(SIDH[id]===undefined){try{while(!db)await new Promise(z=>setTimeout(z,150));const d=await db.doc('sidor/'+id).get();SIDH[id]=d.exists?String(d.data().html||''):''}catch(e){SIDH[id]=''}if(route==='sida'&&SID===id)render();return}
+ let f=$('sidfr');if(!SIDH[id]){if(f)f.remove();$('sidsec').hidden=true;return}
+ if(!f||f.dataset.id!==id){if(f)f.remove();f=document.createElement('iframe');f.id='sidfr';f.dataset.id=id;f.title='Sida';f.setAttribute('sandbox','allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-modals');f.srcdoc=SIDH[id];$('sidsec').append(f)}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-sidimp]'))$('sidFil').click()});
+document.addEventListener('change',async e=>{if(e.target.id!=='sidFil')return;const fl=e.target.files[0];e.target.value='';if(!fl||!db)return;const m=t=>{const x=$('sidMsg');if(x)x.textContent=t};
+ let d;try{d=JSON.parse(await fl.text())}catch(x){}const J=d&&d.format==='jfa-sidor'?Object.entries(d.docs||{}).filter(([k])=>/^(sidor|anmalningar)\/[a-z0-9-]+$/.test(k)):[];if(!J.length)return m('Filen är inte en sidfil från JFA.');
+ let n=0,bad=0;for(const[k,v]of J){try{await db.doc(k).set(v)}catch(x){bad++}n++;m('Läser in '+n+' av '+J.length+' …')}SIDH={};m(bad?bad+' av '+J.length+' kunde inte sparas.':'Klart. '+J.length+' poster är inlästa.')});
 V.verktyg=vVerktyg;
 
 /* Översikt: hälsning och veckans läge överst */
@@ -1247,7 +1262,7 @@ new MutationObserver(()=>{const u=window.__jfaUndo;if(!u||Date.now()-u.at>8000||
 const TABN={};document.querySelectorAll('#nav a[href^="#"]').forEach(a=>TABN[a.getAttribute('href').slice(1)]=a.textContent.trim());TABN.verktyg='Verktyg och sidor';
 function searchIndex(){const R=[];const add=(type,label,sub,act)=>R.push({type,label:String(label||''),sub:String(sub||''),act});
  Object.entries(TABN).forEach(([k,n])=>add('Flik',n,'Gå till fliken',()=>location.hash=k));
- TOOLS.forEach(G=>G.items.forEach(([n,u,d])=>add('Verktyg',n,d,()=>window.open(url(u),'_blank','noopener'))));
+ TOOLS.forEach(G=>G.items.filter(x=>toolOk(x[1])).forEach(([n,u,d])=>add('Verktyg',n,d,()=>{if(u[0]==='#')location.hash=u.slice(1);else window.open(url(u),'_blank','noopener')})));
  const ed=(kind,x,h)=>()=>{location.hash=h;if(canWrite)setTimeout(()=>openForm(kind,x),60)};
  S.tasks.forEach(x=>add('Uppgift',x.title,[x.status,x.due&&'deadline '+fmt(x.due),x.who].filter(Boolean).join(' · '),ed('task',x,'uppgifter')));
  S.meetings.forEach(x=>add('Möte',x.title,fmt(x.date),ed('meet',x,'moten')));
@@ -1278,7 +1293,7 @@ const bar=document.createElement('div');bar.className='topbar';
 bar.innerHTML=`<nav class="crumb" aria-label="Du är här"><span>JFA Admin</span><b id="crumbT">Översikt</b></nav><button type="button" class="sbtn" id="sBtn"><span aria-hidden="true">⌕</span> Sök i allt <kbd>${/Mac/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button><span class="role" id="roleChip">Läser in …</span><button type="button" class="hbtn" id="hBtn" aria-label="Hjälp och säkerhet">?</button>`;
 $('main').before(bar);
 $('sBtn').onclick=palOpen;
-const setCrumb=()=>{const k=location.hash.slice(1);$('crumbT').textContent=TABN[V[k]?k:'oversikt']||'Översikt'};window.addEventListener('hashchange',setCrumb);setCrumb();
+const setCrumb=()=>{const k=location.hash.startsWith('#sida:')?'verktyg':location.hash.slice(1);$('crumbT').textContent=TABN[V[k]?k:'oversikt']||'Översikt'};window.addEventListener('hashchange',setCrumb);setCrumb();
 const help=document.createElement('div');help.className='panel';help.hidden=true;help.innerHTML=`<div class="form help" role="dialog" aria-modal="true" aria-labelledby="hT"><h2 id="hT">Så använder du JFA Admin</h2>
 <ol><li><b>Översikt</b> visar det viktigaste: försenade uppgifter, veckans möten och vad som saknas.</li><li><b>Sök i allt</b> (${/Mac/.test(navigator.platform)?'⌘':'Ctrl'}+K) hittar uppgifter, möten, ledare, sponsorer, dokument och verktyg.</li><li>Tryck på en rad för att ändra den. Allt sparas direkt och syns för alla i föreningen.</li><li><b>Ta bort</b> kräver två tryck, och du kan ångra i åtta sekunder.</li><li><b>Verktyg och sidor</b> samlar alla JFA:s system och dokument.</li></ol>
 <h3>Säkerhet</h3><ul><li>Bara den som har fått JFA Admin delad kan öppna den. Din nivå uppe till höger visar vad du ser: <b>Ägare</b> och <b>Styrelse &amp; ledning</b> ser allt, <b>Ledare</b> ser sporten och sitt lag, <b>Läsare</b> ser organisationen och dokumenten. Barnens avtal, spelardata och ekonomi syns bara för styrelse och ledning.</li><li>Barnens namn, avtal och ekonomi stannar här. Ta inga skärmdumpar till sociala medier eller öppna grupper.</li><li>Skriv aldrig personnummer, lösenord eller hälsouppgifter i fälten.</li><li>Länkar måste börja med https, annars sparas de inte.</li><li>Lämnar någon föreningen tar klubbchefen bort personen under Dela.</li></ul>
@@ -1289,12 +1304,12 @@ let whoName='';
 window.__jfaRole=(cw,name)=>{const c=$('roleChip');c.textContent=cw?'Kan ändra':'Kan läsa';c.className='role '+(cw?'rw':'ro');c.title=cw?'Du kan lägga till, ändra och ta bort':'Du kan läsa men inte ändra. Be klubbchefen om redigeringsrätt.';if(name){whoName=String(name).split(/[\s@]/)[0];render()}};
 
 /* Sidomenyn i grupper med ikoner */
-{const IC={oversikt:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',uppgifter:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',moten:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',beslut:'M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z',lag:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',ledare:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a7 7 0 0 1 16 0v1',spelare:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 7l4 3-1.5 5h-5L8 10z',provspel:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',vagar:'M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1z',sponsring:'M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7a3 3 0 1 1 3-3c0 1.7-3 3-3 3s-3-1.3-3-3a3 3 0 1 1 3 3',ekonomi:'M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',lok:'M3 3v18h18M7 15l4-4 3 3 5-6',arshjul:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 2v10l7 4M12 6a6 6 0 1 1 0 12',ansvar:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',avtal:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4',dokument:'M4 4h6l2 2h8v14H4zM4 10h16',lagsponsor:'M6 3l3 2h6l3-2 3 4-3 2v12H6V9L3 7zM9 13h6',organisation:'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',kompassen:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16 8l-2 6-6 2 2-6z',verktyg:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',ext:'M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'};
+{const IC={avgifter:'M4 6h16v12H4zM4 10h16M8 15h3',anmalningar:'M6 3h9l4 4v14H6zM9 12h7M9 16h5M9 8h3',oversikt:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',uppgifter:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',moten:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',beslut:'M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z',lag:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',ledare:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a7 7 0 0 1 16 0v1',spelare:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 7l4 3-1.5 5h-5L8 10z',provspel:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',vagar:'M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1z',sponsring:'M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7a3 3 0 1 1 3-3c0 1.7-3 3-3 3s-3-1.3-3-3a3 3 0 1 1 3 3',ekonomi:'M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',lok:'M3 3v18h18M7 15l4-4 3 3 5-6',arshjul:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 2v10l7 4M12 6a6 6 0 1 1 0 12',ansvar:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',avtal:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4',dokument:'M4 4h6l2 2h8v14H4zM4 10h16',lagsponsor:'M6 3l3 2h6l3-2 3 4-3 2v12H6V9L3 7zM9 13h6',organisation:'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',kompassen:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16 8l-2 6-6 2 2-6z',verktyg:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',ext:'M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'};
 IC.mittlag=IC.lag;IC.traningstider='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 7v5l3 2';IC.kalender=IC.moten;IC.kansliet=IC.dokument||IC.lag;IC.styrelse=IC.beslut;
  const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]||IC.ext}"/></svg>`;
  const nav=$('nav');const all=[...nav.querySelectorAll('a')];const byH=h=>all.find(a=>a.getAttribute('href')===h);
  const vt=document.createElement('a');vt.href='#verktyg';vt.textContent='Verktyg och sidor';all.push(vt);
- const G=[['Arbete',['#mittlag','#oversikt','#traningstider','#kalender','#kansliet','#uppgifter','#moten','#beslut','#arshjul']],['Sport',['#lag','#ledare','#spelare','#provspel','#vagar','#avtal']],['Klubben',['#styrelse','#organisation','#sponsring','#ekonomi','#lok','#ansvar','#dokument','#kompassen']],['Verktyg',['#verktyg']]];
+ const G=[['Arbete',['#mittlag','#oversikt','#traningstider','#kalender','#kansliet','#uppgifter','#moten','#beslut','#arshjul']],['Sport',['#lag','#ledare','#spelare','#anmalningar','#provspel','#vagar','#avtal']],['Klubben',['#styrelse','#organisation','#sponsring','#ekonomi','#avgifter','#lok','#ansvar','#dokument','#kompassen']],['Verktyg',['#verktyg']]];
  const used=new Set();nav.replaceChildren();
  G.forEach(([g,hs])=>{const h=document.createElement('p');h.className='ng';h.textContent=g;nav.append(h);hs.forEach(x=>{const a=x==='#verktyg'?vt:byH(x);if(!a)return;used.add(a);a.insertAdjacentHTML('afterbegin',svg(x.slice(1)));nav.append(a)})});
  all.filter(a=>!used.has(a)).forEach(a=>{const ext=a.target==='_blank';a.textContent=a.textContent.replace(/\s*↗\s*$/,'');a.insertAdjacentHTML('afterbegin',svg(ext?'ext':(a.getAttribute('href')||'').slice(1)));if(ext)a.classList.add('xl');nav.append(a)});
@@ -1532,7 +1547,7 @@ function vStyrelse(){
   <section class="card"><h3>Tidigare möten <a href="#moten">Alla möten</a></h3><ul class="list">${past.slice(0,6).map(m=>`<li class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="t">${esc(m.title)}</div><div class="m">${m.protocol?extLink(m.protocol,'Protokoll','Öppna protokollet'):'<span class="miss">Protokoll saknas</span>'}${m.recording?extLink(m.recording,'Inspelning','Öppna inspelningen'):''}</div></div><div class="due">${esc(fmt(m.date))}</div></li>`).join('')||'<li class="empty">Inga tidigare möten.</li>'}</ul></section>
   <section class="card"><h3>Ledamöter <a href="#organisation">Organisation</a></h3>${mem.length?`<ul class="list">${mem.map(n=>`<li class="row" style="grid-template-columns:minmax(0,1fr)"><div><div class="t">${esc(n.name)}</div><div class="m"><span>${esc(n.role||'')}</span></div></div></li>`).join('')}</ul>`:'<p class="empty">Lägg in styrelsen i organisationsschemat så visas den här.</p>'}</section>
   <section class="card"><h3>Styrdokument och avtal <a href="#dokument">Alla dokument</a></h3><ul class="list">${docs.slice(0,10).map(d=>`<li class="row" style="grid-template-columns:minmax(0,1fr)"><div><div class="t">${extLink(d.url,esc(d.title),'Öppna '+d.title)}</div><div class="m"><span>${esc(d.cat)}</span></div></div></li>`).join('')||'<li class="empty">Inga dokument.</li>'}</ul>
-   <p style="margin:12px 0 0;display:flex;gap:14px;flex-wrap:wrap"><a class="lnk" href="https://drive.google.com/drive/folders/1E9f_IHFLzLZ_44dbxiz8_tS2mTaSHdKV" target="_blank" rel="noopener">Protokoll i Drive ↗</a><a class="lnk" href="https://drive.google.com/drive/folders/1l3RZ0Nit4NzA6IOpywELKhN1OLO1k6Os" target="_blank" rel="noopener">Styrelsedokument i Drive ↗</a><a class="lnk" href="https://claude.ai/artifact/8kfGYFwAEwESSXTn6aF6Dj" target="_blank" rel="noopener">Årshjul ↗</a></p></section>
+   <p style="margin:12px 0 0;display:flex;gap:14px;flex-wrap:wrap"><a class="lnk" href="https://drive.google.com/drive/folders/1E9f_IHFLzLZ_44dbxiz8_tS2mTaSHdKV" target="_blank" rel="noopener">Protokoll i Drive ↗</a><a class="lnk" href="https://drive.google.com/drive/folders/1l3RZ0Nit4NzA6IOpywELKhN1OLO1k6Os" target="_blank" rel="noopener">Styrelsedokument i Drive ↗</a><a class="lnk" href="#arshjul">Årshjul</a></p></section>
  </div>${accessCard()}`}
 V.styrelse=vStyrelse;
 /* ---------- Lagportal: spelare per godkänd ledare ---------- */
@@ -1591,8 +1606,134 @@ function vKansliet(){
  </div>
  ${atLeast('admin')?`<section class="card" style="margin-top:16px"><h3>Inkomna ärenden <small style="font:500 13px var(--sans);color:var(--mute)">${open} öppna</small></h3><ul class="list">${A.map(it=>{const r=(S.svar[it.uid]||{})[it.id]||{};const st=r.status||'Skickat';return`<li class="row" style="grid-template-columns:minmax(0,1fr)"><div><div class="t">${esc(it.typ)}${it.lag?' · '+esc(it.lag):''} <span style="font-weight:500;color:var(--mute)">från ${esc(nameOf(it.uid))}, ${esc(new Date(it.at||0).toLocaleDateString('sv-SE',{day:'numeric',month:'short'}))}</span></div><div style="font-size:14px;white-space:pre-wrap;margin:4px 0 8px">${esc(it.text)}</div><div class="kform inl"><select data-kst="${esc(it.uid)}|${esc(it.id)}">${ARST.map(x=>`<option ${x===st?'selected':''}>${esc(x)}</option>`).join('')}</select><input type="text" maxlength="600" placeholder="Svar till ledaren" value="${esc(r.svar||'')}" data-ksv="${esc(it.uid)}|${esc(it.id)}"><button class="btn ghost" data-ksave="${esc(it.uid)}|${esc(it.id)}">Spara svar</button></div></div></li>`}).join('')||'<li class="empty">Inga ärenden har kommit in.</li>'}</ul></section>`:''}`}`}
 V.kansliet=vKansliet;
+/* ================= Inläsning av exportfiler från 360Player (CSV eller Excel) ================= */
+async function lasTabell(file){await lib('xlsx');const X=window.XLSX,csv=/\.(csv|txt)$/i.test(file.name)||/csv|text/.test(file.type);
+ const wb=csv?X.read((await file.text()).replace(/^\uFEFF/,''),{type:'string',raw:true}):X.read(await file.arrayBuffer(),{type:'array',cellDates:true});
+ const st=v=>v instanceof Date?new Date(v.getTime()-v.getTimezoneOffset()*6e4).toISOString().slice(0,10):String(v??'').trim().replace(/\s+/g,' ');
+ const R=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''}).map(r=>r.map(st)).filter(r=>r.some(Boolean));return{head:(R[0]||[]),rows:R.slice(1)}}
+const kol=(H,...L)=>{for(const re of L){const i=H.findIndex(h=>re.test(h));if(i>=0)return i}return-1};
+const belopp=v=>{let t=String(v||'').replace(/[^\d,.\-]/g,'');if(!t)return 0;const c=t.lastIndexOf(','),d=t.lastIndexOf('.');if(c>d)t=t.replace(/\./g,'').replace(',','.');else if(c>=0)t=t.replace(/,/g,'');return Number(t)||0};
+const isoDag=v=>{const t=String(v||'');let m=t.match(/(\d{4})-(\d\d)-(\d\d)/);if(m)return m[0];m=t.match(/^(\d\d?)[\/.](\d\d?)[\/.](\d{4})/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:''};
+const nyckel=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const slug=v=>nyckel(v).replace(/ /g,'-').slice(0,60)||'anmalan';
+const dagarSen=d=>d?Math.floor((Date.parse(today())-Date.parse(String(d).slice(0,10)))/864e5):null;
+async function xlsxUt(namn,blad){await lib('xlsx');const X=window.XLSX,wb=X.utils.book_new();for(const[n,h,R,w]of blad){const ws=X.utils.aoa_to_sheet([h,...R]);ws['!cols']=w.map(wch=>({wch}));ws['!autofilter']={ref:X.utils.encode_range({s:{r:0,c:0},e:{r:R.length,c:h.length-1}})};X.utils.book_append_sheet(wb,ws,n)}
+ await saveFile(namn,new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
+
+/* ================= Anmälningar (formulären i 360Player) ================= */
+let ANM=[],AP=null,APB=false;
+const O360='https://app.360player.com/organization/56603/';
+const anmTry=n=>/tryout|provspel/i.test(n)&&/2027/.test(n);
+function anmTolka(T){const H=T.head,fn=kol(H,/^förnamn/i,/first ?name/i),en=kol(H,/^efternamn/i,/last ?name/i),fo=kol(H,/^inskickad för/i,/submitted for/i,/^(spelarens )?namn/i,/^name/i),av=kol(H,/^inskickad av/i,/submitted by/i,/vårdnadshavare|målsman/i),fd=kol(H,/födelse|^född/i,/birth/i),em=kol(H,/^e-?(post|mail)/i,/e-?mail|e-?post/i),te=kol(H,/telefon|mobil|phone/i),kl=kol(H,/klubb|förening|club/i),da=kol(H,/^(skapad|inskickad|inskickat|datum|created|submitted at|submitted)( datum| den)?$/i,/skapad|created|inskickningsdatum|inskickat/i);
+ if(fo<0&&(fn<0||en<0))throw new Error('Filen saknar namn. Välj Exportera under fliken Svar i 360Player.');
+ const g=(r,i)=>i<0?'':r[i]||'';
+ return T.rows.map(r=>{const n=(fn>=0&&en>=0?(g(r,fn)+' '+g(r,en)).trim():'')||g(r,fo),y=(g(r,fd).match(/(19|20)\d\d/)||[])[0];return{n:n.slice(0,80),y:y?+y:0,v:g(r,av)&&nyckel(g(r,av))!==nyckel(n)?g(r,av).slice(0,80):'',e:g(r,em).slice(0,120),t:g(r,te).slice(0,40),k:g(r,kl).slice(0,80),d:isoDag(g(r,da))}}).filter(x=>x.n)}
+const anmNya=L=>{const har=new Map();for(const p of S.prospects||[]){const k=nyckel(p.player);if(!har.has(k))har.set(k,[]);har.get(k).push(+p.born||0)}const set=new Set();return L.filter(x=>{const k=nyckel(x.n),h=har.get(k);if(h&&(!x.y||h.some(b=>!b||b===x.y)))return false;const q=k+'|'+x.y;if(set.has(q))return false;set.add(q);return true})};
+function vAnmalningar(){
+ const L=ANM.slice().sort((a,b)=>(b.antal||0)-(a.antal||0)),P=S.prospects||[],vant=P.filter(x=>x.status==='Intresse').length,inl=L.map(x=>x.at||'').sort(),sen=inl[inl.length-1],gam=dagarSen(sen);
+ const ny=(x,d)=>x.rader?x.rader.filter(r=>r[2]&&dagarSen(r[2])<=d).length:null,sum=d=>L.reduce((a,x)=>a+(ny(x,d)||0),0),harD=L.some(x=>x.rader&&x.rader.some(r=>r[2]));
+ const AK=['Pojkakademin','Flickakademin'],ST=PSTEG.filter(s=>P.some(x=>x.status===s));
+ return`<div class="head"><div><h2>Anmälningar</h2><p>Läget i alla formulär i 360Player${sen?' · senast inläst '+esc(fmt(sen.slice(0,10))):''}</p></div>${canWrite?'<div><button type="button" class="btn" data-anmimp>Läs in från 360Player</button><input type="file" id="anmFil" accept=".csv,.xlsx,text/csv" multiple hidden></div>':''}</div>
+ ${gam===null||gam>=7?`<div class="note">${gam===null?'Inget är inläst än.':'Siffrorna är '+gam+' dagar gamla.'} Öppna formuläret i 360Player, välj Svar och Exportera, och läs in filen här. Du kan läsa in flera filer samtidigt.</div>`:''}
+ ${AP?`<section class="card" id="anmForh" style="margin-bottom:16px"><h3>Kontrollera innan du sparar</h3>${AP.map((x,i)=>`<div style="border-top:1px solid var(--line);padding:12px 0">${x.fel?`<b>${esc(x.fil)}</b><p class="err">${esc(x.fel)}</p>`:`<div class="f"><label for="ap${i}">${esc(x.fil)} gäller formuläret</label><input id="ap${i}" data-apn="${i}" list="anmL" value="${esc(x.namn)}" maxlength="90"></div><p style="font-size:14px;margin:6px 0 0">${x.L.length} svar${x.L.some(r=>r.d)?', senaste '+esc(fmt(x.L.map(r=>r.d).sort().pop()).replace(/\.$/,'')):''}.${anmTry(x.namn)?` <b>${anmNya(x.L).length} av dem finns inte i Provspel.</b>`:''}</p>${anmTry(x.namn)&&anmNya(x.L).length?`<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:6px"><input type="checkbox" data-apc="${i}" ${x.till?'checked':''} style="width:auto;min-height:0"> Lägg till dem i Provspel med status Intresse</label>`:''}`}</div>`).join('')}<datalist id="anmL">${L.map(x=>`<option value="${esc(x.namn)}">`).join('')}</datalist><p class="err" id="apErr"></p><div class="btns"><button type="button" class="btn ghost" data-apx>Avbryt</button>${AP.some(x=>!x.fel)?`<button type="button" class="btn" data-apsave ${APB?'disabled':''}>Spara</button>`:''}</div></section>`:''}
+ <div class="kpis">${[[L.reduce((a,x)=>a+(x.antal||0),0),'anmälningar totalt'],[harD?sum(7):'–','nya senaste 7 dagarna'],[harD?sum(30):'–','nya senaste 30 dagarna'],[vant,'i Provspel väntar på första steget']].map(([v,l],i)=>`<div class="kpi"><b${i===3&&v?' style="color:var(--red)"':''}>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>
+ <section class="card" style="overflow-x:auto;margin-bottom:16px"><h3>Formulär</h3><table><thead><tr><th>Formulär</th><th class="num">Svar</th><th class="num">7 dagar</th><th class="num">30 dagar</th><th>Inläst</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td><b>${esc(x.namn)}</b><span class="sub">${esc([x.kat,x.status].filter(Boolean).join(' · '))}</span></td><td class="num">${x.antal||0}</td><td class="num">${ny(x,7)??'–'}</td><td class="num">${ny(x,30)??'–'}</td><td>${x.at?esc(fmt(x.at.slice(0,10)))+(x.rader?'':'<span class="sub">bara antal</span>'):'–'}</td><td>${canWrite?`<button type="button" class="lnk" data-anmdel="${esc(x.id)}">Ta bort</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Inga formulär inlästa.</td></tr>'}</tbody></table><p style="margin:12px 0 0;font-size:14px"><a class="lnk" href="${O360}registrations/56603" target="_blank" rel="noopener">Öppna anmälningarna i 360Player ↗</a></p></section>
+ <section class="card" style="overflow-x:auto"><h3>Provspel 2027 – var de sökande är <a href="#provspel">Öppna Provspel</a></h3><table><thead><tr><th>Status</th>${AK.map(a=>`<th class="num">${a}</th>`).join('')}<th class="num">Totalt</th></tr></thead><tbody>${ST.map(s=>{const Q=P.filter(x=>x.status===s);return`<tr><td>${ch(s)}</td>${AK.map(a=>`<td class="num">${Q.filter(x=>x.akademi===a).length}</td>`).join('')}<td class="num"><b>${Q.length}</b></td></tr>`}).join('')}<tr><td><b>Summa</b></td>${AK.map(a=>`<td class="num"><b>${P.filter(x=>x.akademi===a).length}</b></td>`).join('')}<td class="num"><b>${P.length}</b></td></tr></tbody></table></section>`}
+V.anmalningar=vAnmalningar;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-anmimp],[data-apx],[data-apsave],[data-anmdel]');if(!b||!db)return;
+ if(b.hasAttribute('data-anmimp')){$('anmFil').click();return}
+ if(b.hasAttribute('data-apx')){AP=null;render();return}
+ if(b.dataset.anmdel){if(!b.dataset.c){b.dataset.c='1';b.textContent='Tryck igen';return}try{await db.doc('anmalningar/'+b.dataset.anmdel).delete();toast('Borttaget här. Inget ändras i 360Player.')}catch(x){toast('Kunde inte ta bort')}return}
+ if(APB)return;const A=AP.filter(x=>!x.fel);if(A.some(x=>!x.namn.trim()))return $('apErr').textContent='Skriv vilket formulär varje fil gäller.';
+ APB=true;b.disabled=true;let lagt=0;const at=new Date().toISOString().slice(0,19)+'Z';
+ try{for(const x of A){const id=slug(x.namn),old=ANM.find(o=>o.id===id)||{};
+   if(anmTry(x.namn)&&x.till){for(const r of anmNya(x.L)){await db.collection('prospects').add({player:r.n,born:r.y||'',akademi:/flick/i.test(x.namn)?'Flickakademin':'Pojkakademin',team:'',source:'360Player',club:r.k,guardian:r.v,email:r.e,phone:r.t,status:'Intresse',owner:'',next:'',nextStep:'',note:'Anmäld '+(r.d||'okänt datum')+', inläst '+today(),updated:Date.now()});lagt++;b.textContent='Lägger till '+lagt+' …'}}
+   await db.doc('anmalningar/'+id).set({namn:x.namn.trim(),kat:old.kat||(anmTry(x.namn)?'Tryouts':''),status:old.status||'Öppen',antal:x.L.length,rader:x.L.map(r=>[r.n,r.y,r.d]),at})}
+  AP=null;APB=false;render();toast('Sparat'+(lagt?'. '+lagt+' nya i Provspel':''))}catch(x){APB=false;b.disabled=false;b.textContent='Spara';const er=$('apErr');if(er)er.textContent='Allt kunde inte sparas'+(lagt?' ('+lagt+' är tillagda)':'')+'. Läs in filen igen.'}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&t.dataset.apn!==undefined&&AP){AP[+t.dataset.apn].namn=t.value;render();return}if(t.dataset&&t.dataset.apc!==undefined&&AP){AP[+t.dataset.apc].till=t.checked;return}
+ if(t.id!=='anmFil')return;const F=[...t.files];t.value='';if(!F.length)return;const ut=[];
+ for(const fl of F){try{const L=anmTolka(await lasTabell(fl));if(!L.length)throw new Error('Filen har inga svar.');const fn=nyckel(fl.name.replace(/\.\w+$/,'')),best=ANM.map(x=>{const w=nyckel(x.namn).split(' ').filter(z=>z.length>2);return[x.namn,w.length?w.filter(z=>fn.split(' ').includes(z)).length/w.length:0]}).sort((a,b)=>b[1]-a[1])[0];ut.push({fil:fl.name,L,namn:best&&best[1]>=.75?best[0]:'',till:true})}catch(x){ut.push({fil:fl.name,fel:x.message||'Filen kunde inte läsas.'})}}
+ AP=ut;render();const s=$('anmForh');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* ================= Avgifter 2027: medlemsavgift 500 kr + akademiavgift 4 500 kr ================= */
+const AVG={ar:'2027',medlem:500,akademi:4500};
+let FAK={rows:[]},AUN={map:{}},AAL={map:{}},APL={done:{}},AVF={s:'Alla',t:'Alla',id:null};
+const FST=v=>{const t=nyckel(v);if(/makul|kredit|void|aterbetal|refund|avskriv/.test(t))return'mak';if(/utkast|draft/.test(t))return'utk';if(/betalningshantering|processing|bearbet/.test(t))return'pag';if(/forsen|past due|overdue|forfall/.test(t))return'for';if(/krav|atgard|uncollect|action|obetal|misslyck/.test(t))return/obetal/.test(t)?'opp':'atg';if(/^betal|^paid/.test(t))return'bet';return'opp'};
+function fakTolka(T){const H=T.head,c={nr:kol(H,/fakturanummer/i,/invoice ?(number|no|nr|id)/i,/^nummer$/i),st:kol(H,/^(faktura|betalnings)?status$/i,/status/i),fo:kol(H,/produktmottagare/i,/product recipient|assigned/i,/^(för|spelare)$/i),mo:kol(H,/^(faktura)?mottagare$/i,/^(recipient|customer|kund)/i,/^namn$/i),pr:kol(H,/^produkt(er|titel|namn)?$/i,/^(product|item)s?( name| title)?$/i,/artikel|radbeskrivning|beskrivning|description/i),be:kol(H,/^(belopp|summa|total(t|belopp)?)/i,/^(amount|total)/i,/^pris/i),sk:kol(H,/skapad|created|fakturadatum/i),ff:kol(H,/förfall|due/i)};
+ if(c.st<0||c.be<0||(c.fo<0&&c.mo<0))throw new Error('Filen saknar status, belopp eller mottagare. Välj fälten Mottagare, Produktmottagare, Status, Fakturanummer, Belopp, Skapad och Förfallodatum i exporten.');
+ const g=(r,i)=>i<0?'':r[i]||'';let hopp=0;const rows=[];
+ for(const r of T.rows){const pr=g(r,c.pr),sk=isoDag(g(r,c.sk)),yr=(pr.match(/20\d\d/)||[])[0],k=!pr?'S':/medlem/i.test(pr)?'M':/akademi|delavgift/i.test(pr)?'A':'';
+  if(!k||(yr?yr!==AVG.ar:sk<AVG.ar+'-01-01')){hopp++;continue}
+  rows.push({nr:g(r,c.nr).slice(0,40),st:FST(g(r,c.st)),f:(g(r,c.fo)||g(r,c.mo)).slice(0,80),m:g(r,c.mo).slice(0,80),k,b:belopp(g(r,c.be)),sk,ff:isoDag(g(r,c.ff))})}
+ return{rows,hopp,prod:c.pr>=0}}
+function avgCalc(){
+ const slut=new Set((S.lagkalkallor||[]).filter(x=>x.kind==='Avslutat lag').map(x=>x.team)),P=(S.players||[]).filter(p=>!(p.teams||[]).length||p.teams.some(t=>!slut.has(t)&&![...slut].some(s=>String(t).includes(s))));
+ const by=new Map();for(const p of P){const k=nyckel(p.name);by.set(k,by.has(k)?null:p)}
+ const fl=new Map();for(const p of P){const w=nyckel(p.name).split(' '),k=w[0]+' '+w[w.length-1];fl.set(k,fl.has(k)?null:p)}
+ const id=new Map(P.map(p=>[p.id,p])),R=new Map(P.map(p=>[p.id,[]])),utan=[];
+ for(const x of FAK.rows||[]){if(x.st==='mak'||x.st==='utk')continue;const k=nyckel(x.f),w=k.split(' ');const p=id.get((AAL.map||{})[k])||by.get(k)||fl.get(w[0]+' '+w[w.length-1]);if(p)R.get(p.id).push(x);else utan.push(x)}
+ const t=today();
+ const L=P.map(p=>{const F=R.get(p.id),u=(AUN.map||{})[p.id],ska=u?+u.b||0:AVG.medlem+AVG.akademi,s=a=>a.reduce((n,x)=>n+x.b,0),fak=s(F),bet=s(F.filter(x=>x.st==='bet')),sen=F.filter(x=>x.st!=='bet'&&(x.st==='for'||x.st==='atg'||(x.ff&&x.ff<t&&x.st!=='pag')));
+  const st=!ska&&!fak?'Undantag':!fak?'Ej fakturerad':bet>=fak*.99&&fak>=ska*.99?'Betald':sen.length?'Försenad':fak<ska*.99?'Delvis fakturerad':bet>0?'Delbetald':'Väntar på betalning';
+  return{p,F,u,ska,fak,bet,st,ff:F.filter(x=>x.st!=='bet').map(x=>x.ff).filter(Boolean).sort()[0]||'',lag:(p.teams||[]).join(', ')}}).sort((a,b)=>a.lag.localeCompare(b.lag,'sv')||a.p.name.localeCompare(b.p.name,'sv'));
+ return{L,utan}}
+const AVS=['Ej fakturerad','Delvis fakturerad','Väntar på betalning','Delbetald','Försenad','Betald','Undantag'],avCh=s=>chip({Betald:'good','Försenad':'bad','Ej fakturerad':'warn','Delvis fakturerad':'warn',Delbetald:'warn'}[s]||'',s);
+const AVP=[
+ ['prod','Skapa produkterna i 360Player','Felipe','4 jan','Medlemsavgift 2027 på 500 kr och Akademiavgift 2027 på 4 500 kr. Året måste stå i namnet, annars kan sidan inte skilja dem från 2026.'],
+ ['und','Bestäm undantagen','Mogge och Felipe','8 jan','Subventionen för tränare som är föräldrar, fritidskort och delbetalningar. Lägg in beloppet per spelare i listan nedan innan ni fakturerar.'],
+ ['mal','Koppla målsman till alla spelare','Emin','8 jan','Utan målsman finns ingen som kan ta emot fakturan.'],
+ ['test','Provfakturera ett lag','Felipe','11 jan','Välj ett litet lag, fakturera, exportera och läs in filen här. Då ser ni att allt stämmer innan resten går ut.'],
+ ['fak','Fakturera lag för lag','Felipe','12–15 jan','I 360Player: Kontakter, filtrera på laget, markera alla, Ny faktura, lägg till båda produkterna, 30 dagar. Ett utkast skickas av sig självt efter ungefär 15 minuter, så kontrollera belopp och mottagare direkt.'],
+ ['vec','Läs in fakturalistan varje måndag','Felipe','från 18 jan','Betalningar, Fakturor, Exportera. Läs in filen här. Det tar någon minut och sidan visar vad som har ändrats.'],
+ ['pam','Påminn de som inte har betalat','Felipe','från 17 feb','360Player skickar egna påminnelser när fakturan har förfallit. Komplettera med texten nedan till dem som fortfarande står kvar efter en vecka.'],
+ ['kon','Ring eller mejla de sista','Felipe och lagledaren','1 mars','Erbjud delbetalning. Ta upp det med vårdnadshavaren, aldrig med spelaren.']];
+const AVT=`Hej!
+
+Vi ser att avgiften för 2027 i Järfälla Football Academy inte är betald än. Den består av 500 kr i medlemsavgift och 4 500 kr i akademiavgift, och fakturan finns i 360Player.
+
+Har du redan betalat kan du bortse från det här. Behöver ni dela upp betalningen, eller är något fel på fakturan, svara på mejlet så löser vi det tillsammans.
+
+Hälsningar
+JFA Kansliet`;
+function vAvgifter(){
+ const{L,utan}=avgCalc(),n=s=>L.filter(x=>x.st===s).length,sum=k=>L.reduce((a,x)=>a+x[k],0),k0=v=>Math.round(v).toLocaleString('sv-SE')+' kr',sen=L.filter(x=>x.st==='Försenad'),T=[...new Set(L.flatMap(x=>x.p.teams||[]))].sort((a,b)=>a.localeCompare(b,'sv')),gam=dagarSen(FAK.at);
+ const V0=L.filter(x=>(AVF.t==='Alla'||(x.p.teams||[]).includes(AVF.t))&&(AVF.s==='Alla'||x.st===AVF.s)),noG=L.filter(x=>!(x.p.guardians||[]).length).length,done=APL.done||{},E=AVF.id&&L.find(x=>x.p.id===AVF.id);
+ return`<div class="head"><div><h2>Avgifter 2027</h2><p>500 kr medlemsavgift och 4 500 kr akademiavgift · ${FAK.at?'fakturalistan inläst '+esc(fmt(String(FAK.at).slice(0,10))):'ingen fakturalista inläst än'}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-avx>Excel</button>${canWrite?'<button type="button" class="btn" data-avimp>Läs in fakturor</button><input type="file" id="avFil" accept=".csv,.xlsx,text/csv" hidden>':''}</div></div>
+ <p class="note" id="avMsg" role="status" ${AVF.msg||gam>=8?'':'hidden'}>${esc(AVF.msg||'Fakturalistan är '+gam+' dagar gammal. Läs in en ny innan ni påminner någon.')}</p>
+ <div class="kpis"><div class="kpi"><b>${k0(sum('bet'))}</b><span>betalt av ${k0(sum('ska'))}</span></div><div class="kpi"><b>${L.filter(x=>x.fak).length} av ${L.filter(x=>x.ska).length}</b><span>spelare fakturerade</span></div><div class="kpi"><b>${k0(sum('fak')-sum('bet'))}</b><span>fakturerat men obetalt</span></div><div class="kpi"><b${sen.length?' style="color:var(--red)"':''}>${sen.length}</b><span>spelare med försenad betalning</span></div></div>
+ ${E?`<section class="card" id="avEd" style="margin-bottom:16px"><h3>Avgift för ${esc(E.p.name)}</h3><div class="r2"><div class="f"><label for="avB">Ska betala totalt (kr)</label><input id="avB" type="number" min="0" max="20000" value="${E.ska}"></div><div class="f"><label for="avN">Orsak</label><input id="avN" maxlength="80" value="${esc((E.u||{}).n||'')}" placeholder="t.ex. fritidskort, tränarförälder"></div></div><p style="font-size:13px;color:var(--mute);margin:0">Skriv inga hälsouppgifter eller privata skäl.</p><p class="err" id="avErr"></p><div class="btns">${E.u?'<button type="button" class="del" data-avfull>Tillbaka till full avgift</button>':''}<button type="button" class="btn ghost" data-avc>Avbryt</button><button type="button" class="btn" data-avs>Spara</button></div></section>`:''}
+ <section class="card" style="margin-bottom:16px"><h3>Planen <small style="font:500 13px var(--sans);color:var(--mute)">${AVP.filter(x=>done[x[0]]).length} av ${AVP.length} klara · datumen är förslag</small></h3><ul class="list">${AVP.map(([id,t,vem,nar,txt])=>`<li class="row" style="grid-template-columns:auto minmax(0,1fr) auto;align-items:start"><input type="checkbox" data-avp="${id}" ${done[id]?'checked':''} ${canWrite?'':'disabled'} aria-label="${esc(t)}" style="width:20px;height:20px;min-height:0;margin-top:2px"><div><div class="t"${done[id]?' style="text-decoration:line-through;color:var(--mute)"':''}>${esc(t)}</div><div style="font-size:14px;color:var(--mute)">${esc(txt)}${id==='mal'&&noG?` <b class="miss">${noG} spelare saknar målsman.</b>`:''}</div></div><div class="due" style="text-align:right">${esc(nar)}<span class="sub" style="display:block">${esc(vem)}</span></div></li>`).join('')}</ul></section>
+ ${utan.length?`<section class="card" style="margin-bottom:16px"><h3>Fakturor som inte kunde kopplas till en spelare <small style="font:500 13px var(--sans);color:var(--mute)">${utan.length}</small></h3><ul class="list">${[...new Map(utan.map(x=>[nyckel(x.f),x])).values()].slice(0,40).map(x=>`<li class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="t">${esc(x.f)}</div><div style="font-size:14px;color:var(--mute)">${esc([x.nr,k0(x.b)].filter(Boolean).join(' · '))}</div></div>${canWrite?`<select data-aval="${esc(nyckel(x.f))}" aria-label="Koppla ${esc(x.f)} till spelare"><option value="">Välj spelare</option>${L.slice().sort((a,b)=>a.p.name.localeCompare(b.p.name,'sv')).map(y=>`<option value="${esc(y.p.id)}">${esc(y.p.name)} (${esc(y.lag)})</option>`).join('')}</select>`:''}</li>`).join('')}</ul></section>`:''}
+ <section class="card" style="overflow-x:auto;margin-bottom:16px"><h3>Per lag</h3><table><thead><tr><th>Lag</th><th class="num">Spelare</th><th class="num">Fakturerade</th><th class="num">Betalda</th><th class="num">Försenade</th><th class="num">Obetalt</th></tr></thead><tbody>${T.map(t=>{const Q=L.filter(x=>(x.p.teams||[]).includes(t));return`<tr><td><button type="button" class="lnk" data-avt="${esc(t)}">${esc(t)}</button></td><td class="num">${Q.length}</td><td class="num">${Q.filter(x=>x.fak).length}</td><td class="num">${Q.filter(x=>x.st==='Betald').length}</td><td class="num">${Q.filter(x=>x.st==='Försenad').length||'–'}</td><td class="num">${k0(Q.reduce((a,x)=>a+x.fak-x.bet,0))}</td></tr>`}).join('')}</tbody></table></section>
+ <section class="card" id="avLista" style="overflow-x:auto;margin-bottom:16px"><h3>Spelare</h3><div class="filters"><select data-avlag aria-label="Lag"><option>Alla</option>${T.map(t=>`<option ${t===AVF.t?'selected':''}>${esc(t)}</option>`).join('')}</select>${['Alla',...AVS].filter(s=>s==='Alla'||n(s)).map(s=>`<button type="button" data-avst="${s}" aria-pressed="${AVF.s===s}">${s}${s==='Alla'?'':' ('+n(s)+')'}</button>`).join('')}</div>
+ <table><thead><tr><th>Spelare</th><th class="num">Ska betala</th><th class="num">Fakturerat</th><th class="num">Betalt</th><th>Status</th><th></th></tr></thead><tbody>${V0.map(x=>`<tr><td><b>${esc(x.p.name)}</b> <span class="sub" style="display:inline">${esc(x.lag)}</span>${(x.p.guardians||[]).length?'':'<span class="sub miss">Målsman saknas</span>'}${x.u?`<span class="sub">${esc(x.u.n||'Egen avgift')}</span>`:''}</td><td class="num">${k0(x.ska)}</td><td class="num">${x.fak?k0(x.fak):'–'}</td><td class="num">${x.bet?k0(x.bet):'–'}</td><td>${avCh(x.st)}${x.ff&&x.st!=='Betald'?`<span class="sub">Förfaller ${esc(fmt(x.ff))}</span>`:''}</td><td>${canWrite?`<button type="button" class="lnk" data-avid="${esc(x.p.id)}">Avgift</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Inga spelare här.</td></tr>'}</tbody></table></section>
+ <section class="card"><h3>Text till påminnelsen</h3><p style="white-space:pre-wrap;font-size:15px;margin:0 0 12px">${esc(AVT)}</p><button type="button" class="btn ghost" data-avkop>Kopiera texten</button></section>`}
+V.avgifter=vAvgifter;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-avimp],[data-avx],[data-avst],[data-avt],[data-avid],[data-avc],[data-avs],[data-avfull],[data-avkop]');if(!b||!db)return;const d=b.dataset;
+ if('avimp'in d){$('avFil').click();return}
+ if('avst'in d){AVF.s=d.avst;render();return}
+ if('avt'in d){AVF.t=d.avt;AVF.s='Alla';render();$('avLista').scrollIntoView({behavior:'smooth'});return}
+ if('avid'in d){AVF.id=d.avid;render();$('avEd').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if('avc'in d){AVF.id=null;render();return}
+ if('avkop'in d){try{await navigator.clipboard.writeText(AVT);toast('Texten är kopierad')}catch(x){toast('Markera texten och kopiera den')}return}
+ if('avx'in d){b.disabled=true;try{const{L}=avgCalc(),h=['Spelare','Lag','Målsman','Ska betala','Fakturerat','Betalt','Obetalt','Status','Förfaller','Orsak till annan avgift'],w=[28,14,34,12,12,12,12,20,12,30],R=Q=>Q.map(x=>[x.p.name,x.lag,(x.p.guardians||[]).join(', '),x.ska,x.fak,x.bet,x.fak-x.bet,x.st,x.ff,(x.u||{}).n||'']);await xlsxUt(`JFA-avgifter-2027-${today()}.xlsx`,[['Alla',h,R(L),w],['Att fakturera',h,R(L.filter(x=>/fakturerad$/.test(x.st))),w],['Obetalda',h,R(L.filter(x=>['Försenad','Delbetald','Väntar på betalning'].includes(x.st))),w]])}catch(x){toast('Filen kunde inte skapas')}b.disabled=false;return}
+ const map={...(AUN.map||{})};if('avfull'in d)delete map[AVF.id];else{const v=Number($('avB').value);if(!(v>=0)||$('avB').value===''){$('avErr').textContent='Skriv ett belopp, 0 om spelaren inte ska betala.';return}if(v!==AVG.medlem+AVG.akademi&&!$('avN').value.trim()){$('avErr').textContent='Skriv varför beloppet är annat än 5 000 kr.';return}map[AVF.id]={b:v,n:$('avN').value.trim()}}
+ b.disabled=true;try{await db.doc('avgifter/undantag').set({map});AVF.id=null;render();toast('Sparat')}catch(x){b.disabled=false;$('avErr').textContent='Kunde inte spara. Försök igen.'}});
+document.addEventListener('change',async e=>{const t=e.target,d=t.dataset||{};if(!db)return;
+ if('avlag'in d){AVF.t=t.value;render();return}
+ if('avp'in d){const done={...(APL.done||{})};if(t.checked)done[d.avp]=today();else delete done[d.avp];try{await db.doc('avgifter/plan').set({done})}catch(x){toast('Kunde inte spara');render()}return}
+ if('aval'in d){if(!t.value)return;try{await db.doc('avgifter/koppling').set({map:{...(AAL.map||{}),[d.aval]:t.value}});toast('Kopplad')}catch(x){toast('Kunde inte spara')}return}
+ if(t.id!=='avFil')return;const fl=t.files[0];t.value='';if(!fl)return;
+ try{const r=fakTolka(await lasTabell(fl));if(!r.rows.length){AVF.msg=`Filen har inga avgifter för 2027. ${r.hopp} rader gäller 2026 eller annat och hoppades över.`;render();return}
+  const key=x=>[x.nr||x.f+x.sk,x.k,nyckel(x.f)].join('|'),grp=new Map();for(const x of r.rows){const k=key(x);if(!grp.has(k))grp.set(k,[]);grp.get(k).push(x)}
+  const old=new Map((FAK.rows||[]).map(x=>[key(x),x])),kv=(FAK.rows||[]).filter(x=>!grp.has(key(x))),ny=[...grp.keys()].filter(k=>!old.has(k)).length,bet=[...grp].filter(([k,a])=>old.has(k)&&old.get(k).st!=='bet'&&a[0].st==='bet').length;
+  await db.doc('avgifter/fakturor').set({rows:[...kv,...r.rows],at:new Date().toISOString().slice(0,19)+'Z',prod:r.prod});
+  AVF.msg=`Inläst: ${r.rows.length} rader för 2027. ${ny} nya, ${bet} nya betalningar.${r.hopp?' '+r.hopp+' rader för 2026 eller annat hoppades över.':''}`;render()}catch(x){AVF.msg=x.message||'Filen kunde inte läsas.';render()}});
+function avgStart(){if(!canRead('ekonomi'))return;
+ db.collection('anmalningar').onSnapshot(s=>{ANM=s.docs.map(d=>({id:d.id,...d.data()}));if(route==='anmalningar'&&!AP)render()},()=>{});
+ db.collection('avgifter').onSnapshot(s=>{const g=id=>{const d=s.docs.find(x=>x.id===id);return d?d.data():null};FAK=g('fakturor')||{rows:[]};AUN=g('undantag')||{map:{}};AAL=g('koppling')||{map:{}};APL=g('plan')||{done:{}};if(route==='avgifter'&&!AVF.id)render()},()=>{})}
 /* ---------- Träningstider: egna sidor i mappen traningstider/, samma inloggning och databas. Ramen ligger utanför main så att render() inte laddar om den. ---------- */
-const TTF={vinter:['Vintertider 2027','traningstider/vinter.html?v=20261226c'],match:['Matcher på Tallbohov, vinter 2027','traningstider/matcher.html?v=20261226c'],sommar:['Sommartider 2027','traningstider/sommar.html?v=20261226c']};
+const TTF={vinter:['Vintertider 2027','traningstider/vinter.html?v=20261226d'],match:['Matcher på Tallbohov, vinter 2027','traningstider/matcher.html?v=20261226d'],sommar:['Sommartider 2027','traningstider/sommar.html?v=20261226d']};
 let TT='vinter';try{const x=localStorage.getItem('jfa-tt');if(TTF[x])TT=x}catch(e){}
 V.traningstider=()=>`<div class="head"><div><h2>Träningstider</h2><p>${TTF[TT][0]}. Ändringar sparas direkt för alla.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-ttexp="pdf">PDF</button><button type="button" class="btn" data-ttexp="xlsx">Excel</button>${canWrite?'<button type="button" class="btn ghost" data-ttimp>Läs in tider från fil</button><input type="file" id="ttFile" accept=".json,application/json" hidden>':''}</div></div>
  <p class="note" id="ttMsg" role="status" ${TTMSG?'':'hidden'}>${esc(TTMSG)}</p>
@@ -1712,6 +1853,7 @@ go();
  }
  if(canRead('training'))db.doc('training/schedule').onSnapshot(d=>{const x=d.exists?d.data():null;S.sched=x&&Array.isArray(x.rows)?x.rows.map(r=>({lag:String(r.lag||''),dag:String(r.dag||''),tid:String(r.tid||''),plats:String(r.plats||''),typ:String(r.typ||''),period:String(r.period||''),status:String(r.status||'')})):[];if(route==='mittlag')render()},()=>{});
  if(canRead('training'))db.doc('training/current').onSnapshot(d=>{const x=d.exists?d.data():null;S.training=x?{updated:String(x.updated||''),notice:String(x.notice||''),rows:Array.isArray(x.rows)?x.rows.map(r=>({lag:String(r.lag||''),status:String(r.status||'')})):[],leaders:x.leaders&&typeof x.leaders==='object'?x.leaders:{}}:null;render()},err);
+ avgStart();
  if(canRead('org'))db.doc('org/main').onSnapshot(d=>{S.org=d.exists?d.data():null;if(route==='organisation')render()},()=>{});
  if(canRead('kompass'))db.doc('kompass/main').onSnapshot(d=>{K=d.exists?d.data():null;if(route==='kompassen')render()},()=>{});
  if(canRead('meta'))db.doc('meta/refresh').onSnapshot(d=>{const x=d.exists?d.data():null;S.refresh=x;syncInfo()},()=>{});
@@ -1782,7 +1924,7 @@ html.skin-natt .role.rw{color:#8fd1a6;background:rgba(143,209,166,.12)}
 .tool{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
 .tool:hover{transform:translateY(-2px);border-color:var(--gold)}
 .tool .ti{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--g);color:var(--gold);font:400 20px var(--disp)}
-.tool b{display:block;font-size:15px}.tool small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.tool em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--gold-ink,#7a6220);margin-top:6px}
+.tool>span:last-child{min-width:0}.tool b{display:block;font-size:15px;overflow-wrap:anywhere}.tool small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.tool em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--gold-ink,#7a6220);margin-top:6px}
 /* Sök */
 .pal{position:fixed;inset:0;z-index:20;background:rgba(6,20,6,.45);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px}.pal[hidden]{display:none}
 .palbox{width:min(640px,100%);background:var(--bg);color:var(--ink);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;border:1px solid var(--line)}
@@ -2155,7 +2297,7 @@ if(!inApp){
         {label:'Protokoll i Drive',href:'https://drive.google.com/drive/folders/1E9f_IHFLzLZ_44dbxiz8_tS2mTaSHdKV'},
         {label:'Styrdokument i Drive',href:'https://drive.google.com/drive/folders/1l3RZ0Nit4NzA6IOpywELKhN1OLO1k6Os'},
         {label:'Avtal & samtycke 2027 i Drive',href:'https://drive.google.com/drive/folders/1kvbwiLIjxOZI_t9x_UoKNzCDmDHaIul2'},
-        {label:'JFA Årshjul',href:'https://claude.ai/artifact/8kfGYFwAEwESSXTn6aF6Dj'}
+        {label:'JFA Årshjul',href:'https://admin.jarfallafa.se/#arshjul'}
       ]}
     ]).catch(console.error);
   };

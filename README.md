@@ -26,3 +26,9 @@ Fråga Claude-rutan går via **api/claude.js** och kräver miljövariabeln `ANTH
 Funktioner som bara finns i Claude (Uppdatera-synken via Jotform/Notion, skrivbordsappen) visar sina egna meddelanden här.
 
 Repot innehåller bara kod – inga personuppgifter. All data (spelare, föräldrar, avtal) ligger i Supabase och visas först efter inloggning.
+
+## Sidor, anmälningar och avgifter
+
+- **Verktyg och sidor**: sidor som tidigare låg i Claude ligger i samlingen `sidor` (`{titel, html}`) och öppnas med `#sida:<id>`. De hämtas först när de öppnas och visas i en ram utan åtkomst till inloggningen. Läs in nya med "Läs in sidor från fil".
+- **Anmälningar** (`#anmalningar`, samlingen `anmalningar`): exporterade svar från 360Player. Bara namn, födelseår och datum sparas per formulär. Nya sökande till provspel 2027 kan läggas till i `prospects`.
+- **Avgifter** (`#avgifter`, samlingen `avgifter`: `fakturor`, `undantag`, `koppling`, `plan`): fakturaexport från 360Player jämförs med spelarlistan. Inga fakturor skapas härifrån.
