@@ -2017,7 +2017,10 @@ $c('cForm').addEventListener('submit',e=>{e.preventDefault();send()});
 $c('cQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 $c('cQ').addEventListener('input',e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,140)+'px'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){pan.hidden=true;btn.hidden=false}});
-(async()=>{try{sample=await claude.use('sample')}catch(e){}})();
+/* Fråga Claude är avstängd tills vidare (kräver betald API-nyckel, se README). Sätt CHATT_PA till true för att slå på den. */
+const CHATT_PA=false;
+if(CHATT_PA)(async()=>{try{sample=await claude.use('sample')}catch(e){}})();
+else{btn.remove();pan.remove();document.querySelectorAll('#nav .chatlink').forEach(x=>x.remove());delete window.__jfaChat;const st=document.createElement('style');st.textContent='[data-orgchat]{display:none!important}';document.head.append(st)}
 }
 </script>
 

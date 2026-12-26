@@ -21,7 +21,7 @@ Styrelsens och sportens gemensamma arbetsyta för Järfälla Football Academy �
    ```
 3. Committa – Vercel publicerar automatiskt.
 
-Fråga Claude-rutan går via **api/claude.js** och kräver miljövariabeln `ANTHROPIC_API_KEY` i Vercel. Bara admin kan använda den.
+Fråga Claude-rutan går via **api/claude.js** och kräver miljövariabeln `ANTHROPIC_API_KEY` i Vercel. Bara admin kan använda den. Den är **avstängd** sedan 2026-12-26: sätt `CHATT_PA` till `true` i index.html för att slå på den.
 
 Funktioner som bara finns i Claude (Uppdatera-synken via Jotform/Notion, skrivbordsappen) visar sina egna meddelanden här.
 
