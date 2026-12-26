@@ -15,6 +15,8 @@
   'use strict';
   const CFG = window.JFA_CONFIG || {};
   const ESM = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+  // Undersidor (traningstider/*.html) laddar bara sina egna samlingar: window.JFA_EMBED = {colls:[...], map:{namn på sidan: samling}}
+  const EMB = window.JFA_EMBED || null;
   const POLL_MS = 30000, FULL_MS = 5 * 60000;
 
   let sbP = null;
@@ -90,6 +92,7 @@
       if (session) continue;
     }
     addCss();
+    if (EMB) return { client, session };
     const out = document.createElement('button'); out.id = 'jfaOut'; out.type = 'button'; out.textContent = 'Logga ut';
     out.onclick = async () => { await client.auth.signOut(); location.reload(); };
     const add = () => document.body.appendChild(out);
@@ -106,7 +109,7 @@
   const docIdOf = r => (r.data && r.data.oldId != null && r.data.oldId !== '') ? String(r.data.oldId) : String(r.id);
 
   function put(r) {
-    if (!r || !r.coll) return;
+    if (!r || !r.coll || (EMB && !EMB.colls.includes(r.coll))) return;
     const m = coll(r.coll), id = docIdOf(r);
     m.set(id, { rid: r.id, data: r.data || {} });
     if (r.updated_at && r.updated_at > lastAt) lastAt = r.updated_at;
@@ -115,6 +118,7 @@
     const { client } = await ready; const rows = []; let from = 0;
     for (;;) {
       let q = client.from('records').select('id,coll,data,updated_at').order('updated_at').range(from, from + 999);
+      if (EMB) q = q.in('coll', EMB.colls);
       if (since) q = q.gt('updated_at', since);
       const { data, error } = await q; if (error) throw error;
       rows.push(...data); if (data.length < 1000) break; from += 1000;
@@ -207,7 +211,9 @@
     };
   }
   const split = p => { const i = String(p).indexOf('/'); return [p.slice(0, i), p.slice(i + 1)]; };
-  const db = { collection: collRef, doc: p => { const [c, id] = split(p); return docRef(c, id); } };
+  const nm = c => (EMB && EMB.map && EMB.map[c]) || c;
+  const db = { collection: c => collRef(nm(c)), doc: p => { const [c, id] = split(p); return docRef(nm(c), id); } };
+  const downloads = { async save({ filename, data }) { const u = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); const a = document.createElement('a'); a.href = u; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); } };
 
   /* ---------- Användaren ---------- */
   const role = () => String(member && member.role || 'view').toLowerCase();
@@ -223,6 +229,7 @@
     async use(cap) {
       if (cap === 'db') { await ready; return db; }
       if (cap === 'user') { await ready; return user; }
+      if (cap === 'downloads' && EMB) return downloads;
       throw new Error(cap + ' finns bara i Claude');
     },
   };

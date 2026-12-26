@@ -1,6 +1,7 @@
 // Hämtar lagens kalendrar från 360Player (ICS-länkarna i samlingen lagkalkallor) och skriver dem till samlingen lagkal.
 // Körs av Vercel Cron varje natt, eller av en inloggad admin (knappen i sidan).
 // Hemligheter finns bara som miljövariabler i Vercel: SUPABASE_URL, SUPABASE_SERVICE_KEY, CRON_SECRET.
+const ALLOWED = /^https:\/\/((jfa-)?admin\.jarfallafa\.se|jfa-admin(-[a-z0-9-]+)?\.vercel\.app)$/;
 const hd = k => (k.startsWith('sb_') ? { apikey: k } : { apikey: k, Authorization: 'Bearer ' + k });
 
 async function isAdmin(req, url, serviceKey) {
@@ -44,6 +45,9 @@ function parse(ics) {
 }
 
 export default async function handler(req, res) {
+  const origin = req.headers.origin || '';
+  if (ALLOWED.test(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type'); res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS'); }
+  if (req.method === 'OPTIONS') return res.status(204).end();
   const { SUPABASE_URL, SUPABASE_SERVICE_KEY } = process.env;
   if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) return res.status(500).json({ error: 'Miljövariabler saknas i Vercel' });
   try {
@@ -58,13 +62,17 @@ export default async function handler(req, res) {
     const startPrev = half === 6 ? Date.UTC(nowD.getUTCFullYear(), 0, 1) : Date.UTC(nowD.getUTCFullYear() - 1, 6, 1);
     const from = Math.floor(startPrev / 1000);
     const syncedAt = new Date().toISOString().slice(0, 19) + 'Z';
-    const result = {};
+    const result = {}; const only = String((req.query && req.query.team) || '');
     for (const { data: k } of src) {
-      const team = k.team || k.oldId; if (!k.url || !team) continue;
+      const team = k.team || k.oldId; if (!k.url || !team || (only && team !== only)) continue;
       try {
-        const u = new URL(k.url); u.searchParams.set('from', String(from));
+        const u = new URL(String(k.url).replace(/^webcal:/i, 'https:'));
+        if (u.protocol !== 'https:' || !/(^|\.)360player\.com$/i.test(u.hostname)) throw new Error('Länken är inte från 360Player');
+        u.searchParams.set('from', String(from));
         const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
-        const events = parse(await r.text());
+        // tom = sista dagen gruppen räknas (t.ex. P2010 t.o.m. 2026-12-31)
+        const tom = /^\d{4}-\d{2}-\d{2}$/.test(k.tom || '') ? k.tom : '';
+        const events = parse(await r.text()).filter(e => !tom || e.s.slice(0, 10) <= tom);
         const prev = byTeam.get(team);
         const rec = { id: prev?.id || crypto.randomUUID(), coll: 'lagkal', data: { ...(prev?.data || {}), oldId: team, team, events, source: '360Player', syncedAt }, updated_at: new Date().toISOString() };
         const w = await fetch(SUPABASE_URL + '/rest/v1/records', { method: 'POST', headers: { ...H, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rec) });

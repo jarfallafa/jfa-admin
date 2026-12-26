@@ -6,6 +6,8 @@ Styrelsens och sportens gemensamma arbetsyta för Järfälla Football Academy �
 - **shim.js** – kopplar sidan till Supabase: inloggning (e-post + lösenord, tabellen `members`) och data (tabellen `records`: `id`, `coll`, `data`, `updated_at`). Artefaktens dokument-id ligger i `data.oldId`.
 - **config.js** – Supabase-adress och publik nyckel (publishable). Inga hemliga nycklar finns i repot.
 - **api/notion-sync.js** – Vercel-funktion som varje natt hämtar JFA-uppdrag från Notion till samlingen `notion_tasks`. Hemligheter ligger som miljövariabler i Vercel.
+- **traningstider/** – vintertider, matcher på Tallbohov och sommartider (samlingarna `tider`, `tiderlag`, `matcher`, `tidersommar`, `tidersommarlag`). Tiderna ligger i Supabase, inte i repot. Läs in dem med knappen "Läs in tider från fil".
+- **api/360-cal.js** – hämtar lagens kalendrar. Avslutade lag och provspel läggs till på sidan LOK-stöd (samlingen `lagkalkallor`, fälten `kind`, `fodd`, `spelare`, `ledare`, `tom`).
 - **lib/** – jsPDF, jsPDF-AutoTable och SheetJS för PDF- och Excel-export.
 
 ## Uppdatera från artefakten
