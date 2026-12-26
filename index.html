@@ -1304,17 +1304,42 @@ IC.mittlag=IC.lag;IC.traningstider='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 
 /* ---------- Organisation (organisationsschema) ---------- */
 const ORG_COACH=/huvudtr|cheftr|^tränare|assisterande|hjälptr|målvakt|fystr/i;
 function orgTeams(prefix){return allTeams().filter(t=>t.startsWith(prefix)).map(t=>{const L=S.leaders.filter(l=>teamsOf(l).includes(t));const H=L.filter(l=>/huvudtr|cheftr/i.test(l.role));const C=L.filter(l=>ORG_COACH.test(l.role||''));const ti=(TR().leaders||{})[t]||{};return{t,H,C,L,need:ti.behov||''}})}
+let OED=false,OE=null;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-oedit],[data-oed],[data-oex],[data-oesave],[data-oedel]');if(!b||!db||!canWrite)return;
+ if(b.hasAttribute('data-oedit')){OED=!OED;OE=null;render();return}
+ if(b.dataset.oed!==undefined){OE=b.dataset.oed;render();const f=$('oform');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});$('oeR').focus({preventScroll:true})}return}
+ if(b.hasAttribute('data-oex')){OE=null;render();return}
+ const er=t=>{$('oeErr').textContent=t},del=b.hasAttribute('data-oedel');
+ if(del&&!b.dataset.c){b.dataset.c='1';b.textContent='Tryck igen för att ta bort';return}
+ const v=i=>$(i)?$(i).value.trim():'',role=v('oeR');if(!del&&!role)return er('Skriv en roll.');
+ b.disabled=true;try{const ref=db.doc('org/main'),sn=await ref.get(),d=sn.exists?JSON.parse(JSON.stringify(sn.data())):{nodes:[]};d.nodes=d.nodes||[];
+  if(del){if(d.nodes.some(n=>n.parent===OE)){b.disabled=false;return er('Flytta eller ta bort rutorna under först.')}d.nodes=d.nodes.filter(n=>n.id!==OE)}
+  else{const f={role,name:v('oeN'),tag:v('oeT'),note:v('oeO'),council:$('oeC').checked};if($('oeP'))f.parent=v('oeP');
+   if(OE==='new')d.nodes.push({id:'n'+Date.now().toString(36),parent:'',...f});else{const n=d.nodes.find(x=>x.id===OE);if(!n)throw 0;Object.assign(n,f)}}
+  d.updated=today();await ref.set(d);S.org=d;OE=null;render();toast(del?'Rutan är borttagen':'Sparat')}catch(x){b.disabled=false;er('Kunde inte spara. Försök igen.')}});
 function vOrganisation(){
  const O=(S.org&&Array.isArray(S.org.nodes))?S.org.nodes:[];
  const kids=p=>O.filter(n=>(n.parent||'')===(p||''));
- const box=n=>`<div class="on${n.tag?'':' plain'}">${n.tag?`<span class="ot">${esc(n.tag)}</span>`:''}<b>${esc(n.role||'')}</b><span class="onm">${esc(n.name||'–')}</span>${n.note?`<small>${esc(n.note)}</small>`:''}${n.teams?`<button type="button" class="olk" data-orgjump="org-${esc(n.id)}">${orgTeams(n.teams).length} lag ↓</button>`:''}</div>`;
- const staffBox=L=>`<div class="on stf"><span class="ot">Stöd</span><b>Stödfunktioner</b>${L.map(n=>`<div class="sfr"><span>${esc(n.role||'')}</span><em${/vakant/i.test(n.name||'')?' class="vak"':''}>${esc(n.name||'Vakant')}</em></div>`).join('')}</div>`;
- const tree=p=>{let K=kids(p);if(!K.length)return'';const st=K.length>4?K.filter(n=>!n.teams&&!n.council&&!kids(n.id).length):[];if(st.length<2)st.length=0;K=K.filter(n=>!st.includes(n));return`<ul>${K.map(n=>`<li${n.council?' class="oc"':''}>${box(n)}${tree(n.id)}</li>`).join('')}${st.length?`<li>${staffBox(st)}</li>`:''}</ul>`};
+ const ed=(n,l)=>OED&&canWrite?`<button type="button" class="olk" data-oed="${esc(n.id)}">${l||'Ändra'}</button>`:'';
+ const box=n=>`<div class="on${n.tag?'':' plain'}">${n.tag?`<span class="ot">${esc(n.tag)}</span>`:''}<b>${esc(n.role||'')}</b><span class="onm">${esc(n.name||'–')}</span>${n.note?`<small>${esc(n.note)}</small>`:''}${n.teams?`<button type="button" class="olk" data-orgjump="org-${esc(n.id)}">${orgTeams(n.teams).length} lag ↓</button>`:''}${ed(n)}</div>`;
+ const staffBox=L=>`<div class="on stf"><span class="ot">Stöd</span><b>Stödfunktioner</b>${L.map(n=>`<div class="sfr"><span>${esc(n.role||'')}</span><em${/vakant/i.test(n.name||'')?' class="vak"':''}>${esc(n.name||'Vakant')}${ed(n)}</em></div>`).join('')}</div>`;
+ /* En rad per nivå: den som har egna underordnade står i mitten, och nästa rad börjar rakt under. Då blir schemat aldrig bredare än den bredaste raden. */
+ const tree=(p,seen=[])=>{let K=kids(p).filter(n=>!seen.includes(n.id));if(!K.length)return'';const has=n=>kids(n.id).length>0,st=K.length>4?K.filter(n=>!n.teams&&!n.council&&!has(n)):[];if(st.length<2)st.length=0;K=K.filter(n=>!st.includes(n));
+  const B=K.filter(has),mid=B.length===1?B[0]:null,I=K.filter(n=>n!==mid).map(n=>[n,box(n)]);if(st.length)I.push([null,staffBox(st)]);
+  const h=mid?Math.ceil(I.length/2):0,all=mid?[...I.slice(0,h),[mid,box(mid)],...I.slice(h)]:I,li=(x,k)=>`<li class="${[x[0]&&x[0].council?'oc':'',k===0?'fst':'',k===all.length-1?'lst':'',mid&&x[0]===mid?'mid':''].filter(Boolean).join(' ')}">${x[1]}${mid&&x[0]===mid?'<i class="ost g"></i>':''}</li>`;
+  const H=all.map(li),row=mid?`<ul class="orow m">${`<div class="osd l">${H.slice(0,h).join('')}</div>${H[h]}<div class="osd r">${H.slice(h+1).join('')}</div>`}</ul>`:`<ul class="orow">${H.join('')}</ul>`;
+  return(p?'<i class="ost"></i>':'')+row+(mid?tree(mid.id,[...seen,mid.id]):B.map(n=>`<p class="oun">Under ${esc(n.role)}</p>`+tree(n.id,[...seen,n.id])).join(''))};
+ const N=OE==='new'?{parent:(O[0]||{}).id||''}:O.find(n=>n.id===OE),under=id=>[id,...kids(id).flatMap(k=>under(k.id))];
+ const fi=(id,l,v,m,ph)=>`<div class="f"><label for="${id}">${l}</label><input id="${id}" value="${esc(v||'')}" maxlength="${m}" placeholder="${ph||''}"></div>`;
+ const form=OED&&canWrite&&N?`<section class="card" id="oform" style="margin-bottom:16px"><h3>${OE==='new'?'Ny ruta':'Ändra '+esc(N.role||'')}</h3><div class="r2">${fi('oeR','Roll',N.role,60)}${fi('oeN','Namn',N.name,120,'Vakant om ingen har rollen')}</div><div class="r2">${fi('oeT','Etikett överst (valfritt)',N.tag,24)}${fi('oeO','Text under (valfritt)',N.note,120)}</div>
+  <div class="r2">${N.parent||OE==='new'?`<div class="f"><label for="oeP">Ligger under</label><select id="oeP">${O.filter(n=>OE==='new'||!under(OE).includes(n.id)).map(n=>`<option value="${esc(n.id)}" ${n.id===N.parent?'selected':''}>${esc(n.role)}</option>`).join('')}</select></div>`:''}<div class="f"><label style="display:flex;gap:8px;align-items:center;margin-top:26px"><input type="checkbox" id="oeC" style="width:auto;min-height:0" ${N.council?'checked':''}> Ingår i sportsliga rådet</label></div></div>
+  <p class="err" id="oeErr"></p><div class="btns">${OE!=='new'&&N.parent?'<button type="button" class="del" data-oedel>Ta bort rutan</button>':''}<button type="button" class="btn ghost" data-oex>Avbryt</button><button type="button" class="btn" data-oesave>Spara</button></div></section>`:'';
  const teamSec=O.filter(n=>n.teams).map(n=>{const T=orgTeams(n.teams);const miss=T.filter(x=>!x.H.length);return`<section class="card" id="org-${esc(n.id)}" style="margin-top:16px"><h3>${esc(n.role)} <small style="font:500 14px var(--sans,Barlow);color:var(--mute)">${esc(n.name||'')} · ${T.length} lag${miss.length?` · <span class="miss">${miss.length} utan huvudtränare</span>`:''}</small></h3>
   <div class="otm">${T.map(x=>`<article class="ott${x.H.length?'':' warn'}"><h4>${esc(x.t)}</h4><p><span>Huvudtränare</span>${x.H.length?x.H.map(l=>esc(l.name)).join(', '):'<span class="miss">Saknas</span>'}</p>${x.C.length>x.H.length?`<p><span>Övriga tränare</span>${x.C.filter(l=>!x.H.includes(l)).map(l=>esc(l.name)).join(', ')}</p>`:''}${x.L.length>x.C.length?`<p><span>Lagledare m.fl.</span>${x.L.filter(l=>!x.C.includes(l)).map(l=>esc(l.name)).join(', ')}</p>`:''}${x.need?`<p class="miss">Saknar: ${esc(x.need)}</p>`:''}</article>`).join('')||'<p class="empty">Inga lag hittades.</p>'}</div></section>`}).join('');
  const per={};for(const r of S.roles)for(const o of String(r.owner||'').split(/,| och /).map(s=>s.trim()).filter(Boolean))(per[o]=per[o]||[]).push(r.process);
  const people=Object.entries(per).sort((a,b)=>b[1].length-a[1].length);
- return`<div class="head"><div><h2>Organisation</h2><p>Vem gör vad i JFA – från styrelsen till varje lag${S.org&&S.org.updated?' · uppdaterad '+esc(S.org.updated):''}</p></div>${canWrite?'<button class="btn ghost" data-orgchat>Ändra via Claude</button>':''}</div>
+ return`<div class="head"><div><h2>Organisation</h2><p>Vem gör vad i JFA – från styrelsen till varje lag${S.org&&S.org.updated?' · uppdaterad '+esc(S.org.updated):''}</p></div>${canWrite?`<div style="display:flex;gap:8px;flex-wrap:wrap">${OED?'<button type="button" class="btn ghost" data-oed="new">Ny ruta</button>':''}<button type="button" class="btn${OED?'':' ghost'}" data-oedit>${OED?'Klar':'Ändra'}</button></div>`:''}</div>
+ ${form}
  ${O.length?`<section class="card orgc"><div class="otree">${tree('')}</div>${S.org&&S.org.caption?`<p class="ocap">${esc(S.org.caption)}</p>`:''}<div class="legend"><span><i style="background:var(--gold)"></i>Sportsliga rådet</span></div></section>`:'<p class="empty">Organisationsschemat är tomt.</p>'}
  ${S.org&&Array.isArray(S.org.board)&&S.org.board.length?`<section class="card" style="margin-top:16px"><h3>Styrelsen</h3><div class="brd">${S.org.board.map(b=>`<div class="bm${/ordf/i.test(b.role)?' lead':''}"><b>${esc(b.name)}</b><span>${esc(b.role)}</span></div>`).join('')}</div></section>`:''}
  ${teamSec}
@@ -1797,27 +1822,28 @@ html.skin-natt .role.rw{color:#8fd1a6;background:rgba(143,209,166,.12)}
 </style>
 <style id="jfa-org-css">
 .orgc{overflow-x:auto}
-.otree{min-width:720px;padding:6px 0 4px}
-.otree ul{display:flex;justify-content:center;padding:20px 0 0;margin:0;list-style:none;position:relative}
-.otree>ul{padding-top:0}
-.otree li{position:relative;display:flex;flex-direction:column;align-items:center;padding:20px 6px 0}
-.otree li::before,.otree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:20px;border-top:2px solid var(--line)}
-.otree li::after{right:auto;left:50%;border-left:2px solid var(--line)}
-.otree li:only-child::before,.otree li:only-child::after{display:none}
-.otree li:only-child{padding-top:0}
-.otree li:first-child::before,.otree li:last-child::after{border:0 none}
-.otree li:last-child::before{border-right:2px solid var(--line);border-radius:0 8px 0 0}
-.otree li:first-child::after{border-radius:8px 0 0 0}
-.otree ul ul::before{content:"";position:absolute;top:0;left:50%;height:20px;border-left:2px solid var(--line)}
-.otree>ul>li{padding-top:0}
-.on{min-width:150px;max-width:210px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--g);border-radius:14px;padding:10px 12px;text-align:center;display:grid;gap:2px;box-shadow:var(--sh,0 6px 18px rgba(0,0,0,.06))}
-.otree>ul>li>.on{border-top-color:var(--gold);background:var(--rail,#0b3d0b);color:var(--rail-fg,#fff)}
-.otree>ul>li>.on small,.otree>ul>li>.on .onm{color:inherit;opacity:.8}
+.otree{padding:6px 0 4px}
+.orow{display:flex;justify-content:center;margin:0;padding:0;list-style:none}
+.orow.m{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.osd{display:flex;min-width:0}.osd.l{justify-content:flex-end}
+.orow li{position:relative;display:flex;flex-direction:column;align-items:center;padding:20px 8px 0;min-width:0}
+.orow li::before,.orow li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:20px;border-top:2px solid var(--line)}
+.orow li::after{right:auto;left:50%;border-left:2px solid var(--line)}
+.orow li.fst::before,.orow li.lst::after{border-top:0}
+.orow li.fst::after{border-radius:8px 0 0 0}.orow li.lst::before{border-right:2px solid var(--line);border-radius:0 8px 0 0}.orow li.lst::after{border-left:0}
+.orow li.fst.lst::before{border-radius:0}
+.ost.g{flex:1;height:auto;min-height:0}
+.otree>.orow:first-child li{padding-top:0}.otree>.orow:first-child li::before{display:none}.otree>.orow:first-child li::after{display:none}
+.ost{display:block;width:0;height:20px;margin:0 auto;transform:translateX(1px);border-left:2px solid var(--line)}
+.oun{text-align:center;margin:18px 0 0;font:600 13px var(--sans,sans-serif);color:var(--mute)}
+.on{width:100%;min-width:170px;max-width:240px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--g);border-radius:14px;padding:10px 12px;text-align:center;display:grid;gap:2px;box-shadow:var(--sh,0 6px 18px rgba(0,0,0,.06))}
+.otree>.orow:first-child>li>.on{border-top-color:var(--gold);background:var(--rail,#0b3d0b);color:var(--rail-fg,#fff)}
+.otree>.orow:first-child>li>.on small,.otree>.orow:first-child>li>.on .onm{color:inherit;opacity:.8}
 .oc>.on{border-top-color:var(--gold);background:linear-gradient(180deg,rgba(185,152,58,.10),var(--card) 60%)}
 .on .ot{justify-self:center;font:700 10px/1.6 var(--sans,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink,#7a6220)}
-.otree>ul>li>.on .ot{color:#e5d29a}
+.otree>.orow:first-child>li>.on .ot{color:#e5d29a}
 .on b{font:400 17px/1.1 var(--disp,Anton,sans-serif);letter-spacing:.02em;text-transform:uppercase}
-.on.stf{min-width:230px;max-width:260px;text-align:left}.on.stf .ot,.on.stf b{justify-self:center;text-align:center}.sfr{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:13px}.sfr:first-of-type{margin-top:6px}.sfr em{font-style:normal;font-weight:600;text-align:right}.sfr em.vak{font-weight:500;color:var(--mute)}
+.on.stf{min-width:230px;max-width:300px;text-align:left}.sfr span{flex:none}.sfr em .olk{display:block;margin-left:auto}.on.stf .ot,.on.stf b{justify-self:center;text-align:center}.sfr{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:13px}.sfr:first-of-type{margin-top:6px}.sfr em{font-style:normal;font-weight:600;text-align:right}.sfr em.vak{font-weight:500;color:var(--mute)}
 .on .onm{font-weight:600;font-size:14px}
 .on small{color:var(--mute);font-size:12px;line-height:1.35}
 .olk{justify-self:center;margin-top:4px;border:0;background:none;color:var(--gl);font:600 12px var(--sans,sans-serif);text-decoration:underline;cursor:pointer;min-height:28px}
@@ -1829,7 +1855,7 @@ html.skin-natt .role.rw{color:#8fd1a6;background:rgba(143,209,166,.12)}
 .ott p{margin:3px 0 0;font-size:13.5px;line-height:1.35}.ott p span:first-child{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .opp{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
 .opr{display:grid;gap:2px;padding:9px 12px;border-radius:12px;background:var(--soft)}.opr span{font-size:13px;color:var(--mute)}
-@media(max-width:700px){.otree{min-width:640px}}
+@media(max-width:820px){.orow,.orow.m{display:flex;flex-direction:column;align-items:center}.osd{flex-direction:column;width:100%;align-items:center}.orow li{width:100%;padding:10px 0 0}.orow li.mid{order:3}.orow li::before,.orow li::after{display:none!important}.on{max-width:420px}.ost{height:12px}}
 </style>
 
 <style id="jfa-chat-css">
@@ -2376,7 +2402,7 @@ html.skin-varmnatt select option{color:#1f1a17}
 /* Flikar, lag, organisation */
 html.skin-varm .spseg button[aria-selected="true"],html.skin-varmnatt .spseg button[aria-selected="true"]{background:var(--acc);color:var(--acc-fg)}
 html.skin-varm .spseg button[aria-selected="true"] span,html.skin-varmnatt .spseg button[aria-selected="true"] span{background:var(--tabon);color:var(--tabon-fg)}
-html.skin-varm .otree>ul>li>.on .ot,html.skin-varmnatt .otree>ul>li>.on .ot{color:var(--gold-ink)}
+html.skin-varm .otree>.orow:first-child>li>.on .ot,html.skin-varmnatt .otree>.orow:first-child>li>.on .ot{color:var(--gold-ink)}
 html.skin-varm .oc>.on,html.skin-varmnatt .oc>.on{background:var(--card)}
 /* Sju stilar får inte plats på en rad i sidomenyn: radbryt */
 .skins{flex-wrap:wrap}.skins>span{flex:1 0 100%}
@@ -2402,7 +2428,7 @@ html.skin-varmnatt .btn:not(.ghost):hover{background:var(--gl)}
 :is(html.skin-varm,html.skin-varmnatt) .cm.a li{background:var(--soft);border-left-color:var(--gold)}
 :is(html.skin-varm,html.skin-varmnatt) .cm.a ol li::before{background:var(--acc);color:var(--acc-fg)}
 :is(html.skin-varm,html.skin-varmnatt) .cin button,:is(html.skin-varm,html.skin-varmnatt) .undo button{background:var(--acc);color:var(--acc-fg)}
-:is(html.skin-varm,html.skin-varmnatt) .otree>ul>li>.on{background:var(--tabon);color:var(--ink);border-top-color:var(--acc)}
+:is(html.skin-varm,html.skin-varmnatt) .otree>.orow:first-child>li>.on{background:var(--tabon);color:var(--ink);border-top-color:var(--acc)}
 :is(html.skin-varm,html.skin-varmnatt) .oc>.on{background:var(--card)}
 /* Kalenderns händelsetyper: sport, sponsor, uppgift, beslut */
 :is(html.skin-varm,html.skin-varmnatt) .ce.sty{background:var(--acc);color:var(--acc-fg)}
