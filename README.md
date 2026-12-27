@@ -10,6 +10,14 @@ Styrelsens och sportens gemensamma arbetsyta för Järfälla Football Academy �
 - **api/360-cal.js** – hämtar lagens kalendrar. Avslutade lag och provspel läggs till på sidan LOK-stöd (samlingen `lagkalkallor`, fälten `kind`, `fodd`, `spelare`, `ledare`, `tom`).
 - **lib/** – jsPDF, jsPDF-AutoTable och SheetJS för PDF- och Excel-export.
 
+## Spelarutveckling och nya vyer (2026-12-27)
+
+- **sport.js, charts.js, growth.js, demo.js**: fliken Spelarutveckling. Data sparas i samlingen `contracts` med id `sport:<namn>:<id>`, så samma läsregler gäller som för spelarnas avtal (bara admin). Se `sportRef` i shim.js.
+- **api/matning.js**: samtyckessvaren (längd, vikt, föräldrarnas längd, samtycken) läses direkt från Jotform in i spelarprofilerna. De sparas inte i databasen, bara rättelser och kopplingar.
+- **kit.js, mod-*.js**: nya vyer ovanpå de gamla. Längst ner på varje sida finns en knapp för att växla. Mitt lag, Organisation, Styrelse och Avtal visar den gamla sidan från början (`gamla` i index.html).
+- **mod-sajt.js**: lista och export under Anmälningar.
+- **OBS:** hämta inte in artefaktens index.html rakt av. Den här sidan har egna delar som då försvinner.
+
 ## Uppdatera från artefakten
 
 1. Hämta artefaktens `index.html`.

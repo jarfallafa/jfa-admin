@@ -217,7 +217,17 @@
   }
   const split = p => { const i = String(p).indexOf('/'); return [p.slice(0, i), p.slice(i + 1)]; };
   const nm = c => (EMB && EMB.map && EMB.map[c]) || c;
-  const db = { collection: c => collRef(nm(c)), doc: p => { const [c, id] = split(p); return docRef(nm(c), id); } };
+  /* Spelarutveckling: sport/data/<namn> sparas i samlingen contracts med id "sport:<namn>:<id>".
+     Då gäller exakt samma läsregler i databasen som för spelarnas avtal (bara admin). */
+  const SP = 'sport/data/';
+  function sportRef(n) {
+    const pre = 'sport:' + n + ':', base = collRef('contracts');
+    const wrap = s => { const docs = s.docs.filter(d => d.id.startsWith(pre)).map(d => ({ ...d, id: d.id.slice(pre.length) })); return { docs, size: docs.length, empty: !docs.length, forEach: f => docs.forEach(f) }; };
+    const doc = id => docRef('contracts', pre + (id == null ? newId() : String(id)));
+    return { id: n, path: SP + n, doc, async add(d) { const r = doc(); await r.set(d); return r; }, async get() { return wrap(await base.get()); },
+      onSnapshot(fn, e) { let last = null; return base.onSnapshot(s => { const w = wrap(s), k = JSON.stringify(w.docs.map(d => [d.id, d.data()])); if (k !== last) { last = k; fn(w); } }, e); } };
+  }
+  const db = { collection: c => c.startsWith(SP) ? sportRef(c.slice(SP.length)) : collRef(nm(c)), doc: p => { const [c, id] = split(p); return docRef(nm(c), id); } };
   const downloads = { async save({ filename, data }) { const u = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); const a = document.createElement('a'); a.href = u; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); } };
 
   /* ---------- Användaren ---------- */
